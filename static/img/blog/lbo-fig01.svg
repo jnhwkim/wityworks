@@ -17,5 +17,5 @@
 <circle cx="582.4" cy="267.2" r="5.5" fill="#0060a9"/>
 <text x="594.4" y="191.9" fill="#0060a9" font-size="15" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-style="italic">valley</text>
 <text x="594.4" y="257.2" fill="#0060a9" font-size="15" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-style="italic">f&#8243; &gt; 0</text>
-<text x="690.0" y="432.0" fill="#55503f" font-size="16" text-anchor="end" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-style="italic">x</text>
+<text x="380.0" y="432.0" fill="#55503f" font-size="16" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-style="italic">x</text>
 </svg>
