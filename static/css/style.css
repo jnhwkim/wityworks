@@ -10,6 +10,7 @@
     --ground-raised: #f5f1e5;
     --ink: #14130f;
     --ink-soft: #55503f;
+    --ink-caption: #55503f;
     --ink-faint: #8d876e;
     --red: #d81e05;
     --blue: #0060a9;
@@ -30,6 +31,7 @@
       --ground-raised: #211f16;
       --ink: #f3efe0;
       --ink-soft: #b3ac93;
+      --ink-caption: #d3ceba; /* midway between --ink-soft and --ink */
       --ink-faint: #756e57;
       --red: #ff5a3c;
       --blue: #4fa8e8;
@@ -49,6 +51,7 @@
     --ground-raised: #211f16;
     --ink: #f3efe0;
     --ink-soft: #b3ac93;
+    --ink-caption: #d3ceba; /* midway between --ink-soft and --ink */
     --ink-faint: #756e57;
     --red: #ff5a3c;
     --blue: #4fa8e8;
@@ -671,19 +674,9 @@
   .post-body .post-illustration figcaption {
     margin-top: 0.6rem;
     font-size: 0.85rem;
-    color: var(--ink-soft);
+    color: var(--ink-caption);
     font-style: italic;
     line-height: 1.4;
-  }
-  /* Dark captions step up to the body ink; --ink-soft read too dim there.
-     Both the manual toggle and the system setting need the rule. */
-  [data-theme="dark"] .post-body .post-illustration figcaption {
-    color: var(--ink);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .post-body .post-illustration figcaption {
-      color: var(--ink);
-    }
   }
 
   [data-theme="dark"] .post-body .post-illustration img {
