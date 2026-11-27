@@ -8,7 +8,7 @@ summary: The Laplace–Beltrami operator measures how much a function on a surfa
 visibility: public
 ---
 
-This document introduces the Laplace–Beltrami operator (LBO) on curved surfaces, covering its geometric intuition, its definition, its discretization on triangle meshes, its anisotropic extension, and representative applications. The LBO is the core mechanism of [*Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat*](https://arxiv.org/abs/2609.07557) (HKTex), the Best Paper at ECCV 2026, and this document provides the background needed to understand that work.
+This document introduces the Laplace–Beltrami operator (LBO) on curved surfaces, covering its geometric intuition, its definition, its discretization on triangle meshes, its anisotropic extension, and representative applications. The LBO is the core mechanism of [*Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat*](https://arxiv.org/abs/2609.07557) (HKTex) <a id="ref-foti2026-intro" href="#ref-foti2026">[Foti et al., 2026]</a>, the Best Paper at ECCV 2026, and this document provides the background needed to understand that work.
 
 > **Summary**
 >
@@ -33,6 +33,7 @@ This document introduces the Laplace–Beltrami operator (LBO) on curved surface
   - [5.2 The heat kernel](#52-the-heat-kernel)
   - [5.3 Relation to the Gaussian](#53-relation-to-the-gaussian)
   - [5.4 Heat kernel versus Gaussian kernel](#54-heat-kernel-versus-gaussian-kernel)
+- [References](#references)
 
 ## 1. Intuition: deviation from the local average
 
@@ -73,7 +74,7 @@ $$
 u(\mathbf{x},t)=h_t(\mathbf{x},\mathbf{y})=(4\pi t)^{-n/2}\exp\!\Big(-\frac{\lVert \mathbf{x}-\mathbf{y}\rVert^2}{4t}\Big).\tag{4}
 $$
 
-Its integral equals 1 for every $t$ (heat is conserved), and $t$ acts as both time and blur size: the variance is $2t$ per axis. The “Gaussians” in 3D Gaussian Splatting are functions of the same form, generalized to an arbitrary (anisotropic) covariance matrix and without the normalizing constant. Heat Kernel Textures (HKTex) transfers this construction **onto the surface**.
+Its integral equals 1 for every $t$ (heat is conserved), and $t$ acts as both time and blur size: the variance is $2t$ per axis. The “Gaussians” in 3D Gaussian Splatting <a id="ref-kerbl2023-2" href="#ref-kerbl2023">[Kerbl et al., 2023]</a> are functions of the same form, generalized to an arbitrary (anisotropic) covariance matrix and without the normalizing constant. Heat Kernel Textures (HKTex) transfers this construction **onto the surface**.
 
 ## 3. Moving to surfaces: the Laplace–Beltrami operator
 
@@ -192,21 +193,21 @@ $$
 >
 > where $\alpha$ is the angle between $\mathbf{v}$ and $\nabla f$, also measured with the metric. This argument does not assume anything about $\nabla f$ beyond (12), which holds for every $\mathbf{v}$; so the inequality is an upper bound on the slope in *every* direction. The bound is also attained, so it is the exact maximum rather than an overestimate: if $\nabla f\neq0$, the unit vector $\mathbf{v}^*=\nabla f/\lVert\nabla f\rVert_{\mathbf{G}}$ lies in the tangent plane, and for it (12) gives $df(\mathbf{v}^*)=\langle\nabla f,\nabla f\rangle_{\mathbf{G}}/\lVert\nabla f\rVert_{\mathbf{G}}=\lVert\nabla f\rVert_{\mathbf{G}}$. Equality holds exactly when $\cos\alpha=1$, so $\mathbf{v}^*$ is the only maximizing direction. Hence $\nabla f$ points in the direction of steepest ascent, and its length $\lVert\nabla f\rVert_{\mathbf{G}}$ is the steepest slope. (If $\nabla f=0$, then $df(\mathbf{v})=0$ for every $\mathbf{v}$: the point is flat to first order, as at a peak, a valley, or a saddle point; which of these it is depends on second derivatives, which the gradient does not see.) At the other extreme, for a direction $\mathbf{v}$ perpendicular to $\nabla f$ ($\alpha=90^\circ$), $df(\mathbf{v})=0$: moving along a level curve of $f$ does not change its value. ∎
 
-**Step 3: write both sides in components.** Let $\mathbf{w}=\big((\nabla f)^1,(\nabla f)^2\big)^\top$ be the unknown components of $\nabla f$ in the basis $\mathbf{X}_1,\mathbf{X}_2$, and let $\mathbf{s}$ be the vector of partial derivatives from Step 1. In this step and the next, $\mathbf{v}$ stands for the component vector $(v^1,v^2)^\top$. By the definition of the metric in [Section 3.2](#32-the-metric-how-coordinates-are-converted-into-lengths), the left side of the defining identity is
+**Step 3: write both sides in components.** Let $[\nabla f]=\big((\nabla f)^1,(\nabla f)^2\big)^\top$ be the unknown components of $\nabla f$ in the basis $\mathbf{X}_1,\mathbf{X}_2$, and let $\mathbf{s}$ be the vector of partial derivatives from Step 1. By the definition of the metric in [Section 3.2](#32-the-metric-how-coordinates-are-converted-into-lengths), the left side of the defining identity is
 
 $$
-\langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=\sum_{i,j}g_{ij}\,w^j\,v^i=\mathbf{v}^\top \mathbf{G}\mathbf{w},\qquad\text{and the right side is}\qquad df(\mathbf{v})=\sum_i\partial_if\,v^i=\mathbf{v}^\top \mathbf{s}.\tag{13}
+\langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=\sum_{i,j}g_{ij}\,(\nabla f)^i\,v^j=[\nabla f]^\top\mathbf{G}\,[\mathbf{v}],\qquad\text{and the right side is}\qquad df(\mathbf{v})=\sum_i\partial_if\,v^i=\mathbf{s}^\top[\mathbf{v}].\tag{13}
 $$
 
-The defining identity therefore reads $\mathbf{v}^\top \mathbf{G}\mathbf{w}=\mathbf{v}^\top \mathbf{s}$, that is, $\mathbf{v}^\top(\mathbf{G}\mathbf{w}-\mathbf{s})=0$.
+The defining identity therefore reads $[\nabla f]^\top\mathbf{G}\,[\mathbf{v}]=\mathbf{s}^\top[\mathbf{v}]$. Since $\mathbf{G}$ is symmetric, $[\nabla f]^\top\mathbf{G}=(\mathbf{G}[\nabla f])^\top$, so this is $(\mathbf{G}[\nabla f]-\mathbf{s})^\top[\mathbf{v}]=0$.
 
-**Step 4: solve.** The identity $\mathbf{v}^\top(\mathbf{G}\mathbf{w}-\mathbf{s})=0$ holds for all $\mathbf{v}\in\mathbb{R}^2$, hence $\mathbf{G}\mathbf{w}=\mathbf{s}$. The matrix $\mathbf{G}$ is invertible because it is positive definite, so $\mathbf{w}=\mathbf{G}^{-1}\mathbf{s}$. With the entries $g^{ij}$ of $\mathbf{G}^{-1}$, this reads
+**Step 4: solve.** The identity $(\mathbf{G}[\nabla f]-\mathbf{s})^\top[\mathbf{v}]=0$ holds for all $[\mathbf{v}]\in\mathbb{R}^2$, hence $\mathbf{G}[\nabla f]=\mathbf{s}$. The matrix $\mathbf{G}$ is invertible because it is positive definite, so $[\nabla f]=\mathbf{G}^{-1}\mathbf{s}$. With the entries $g^{ij}$ of $\mathbf{G}^{-1}$, this reads
 
 $$
 (\nabla f)^k=\sum_jg^{kj}\,\partial_jf,\qquad\text{i.e.}\qquad\nabla f=\sum_k\Big(\sum_jg^{kj}\,\partial_jf\Big)\mathbf{X}_k.\tag{14}
 $$
 
-The equation $\mathbf{G}\mathbf{w}=\mathbf{s}$, in components $\sum_jg_{ij}(\nabla f)^j=\partial_if$, is also the form used in the derivation in [Section 3.4](#34-the-divergence).
+The equation $\mathbf{G}[\nabla f]=\mathbf{s}$, in components $\sum_jg_{ij}(\nabla f)^j=\partial_if$, is also the form used in the derivation in [Section 3.4](#34-the-divergence).
 
 **Check on the sphere.** With $\mathbf{G}^{-1}=\operatorname{diag}(1,1/\sin^2\theta)$ we obtain $\nabla f=\partial_\theta f\,\mathbf{X}_\theta+\frac{\partial_\varphi f}{\sin^2\theta}\,\mathbf{X}_\varphi$. The two parts are orthogonal. Their lengths are $|\partial_\theta f|$ (because $\lVert \mathbf{X}_\theta\rVert=1$) and $\frac{|\partial_\varphi f|}{\sin^2\theta}\cdot\sin\theta=\frac{|\partial_\varphi f|}{\sin\theta}$ (because $\lVert \mathbf{X}_\varphi\rVert=\sin\theta$). The second value is the correct physical rate of change along a circle of latitude: moving a physical distance $s$ along it changes $\varphi$ by $s/\sin\theta$, so $f$ changes at the rate $\partial_\varphi f/\sin\theta$ per unit length. The same computation in the plane with polar coordinates ($\mathbf{G}=\operatorname{diag}(1,r^2)$) gives the familiar $\nabla f=\partial_rf\,\hat{\mathbf{e}}_r+\frac1r\partial_\varphi f\,\hat{\mathbf{e}}_\varphi$.
 
@@ -348,7 +349,7 @@ $$
 \lim_{t\to0}\,-4t\,\log h_t(x,y)=d_M(x,y)^2.\tag{25}
 $$
 
-To read this formula, note that taking the logarithm of the planar Gaussian and multiplying by $-4t$ leaves exactly $\lVert \mathbf{x}-\mathbf{y}\rVert^2$; Varadhan's formula states the same on a surface, with the geodesic distance $d_M$ in place of $\lVert \mathbf{x}-\mathbf{y}\rVert$. Equivalently, $h_t(x,y)\approx C\,e^{-d_M(x,y)^2/4t}$ for small $t$, up to a slowly varying prefactor $C$. This justifies the term *geodesic Gaussian* ([Figure 7](#figure-7)).
+To read this formula, note that taking the logarithm of the planar Gaussian and multiplying by $-4t$ leaves exactly $\lVert \mathbf{x}-\mathbf{y}\rVert^2$; Varadhan's formula <a id="ref-varadhan1967-53" href="#ref-varadhan1967">[Varadhan, 1967]</a> states the same on a surface, with the geodesic distance $d_M$ in place of $\lVert \mathbf{x}-\mathbf{y}\rVert$. Equivalently, $h_t(x,y)\approx C\,e^{-d_M(x,y)^2/4t}$ for small $t$, up to a slowly varying prefactor $C$. This justifies the term *geodesic Gaussian* ([Figure 7](#figure-7)).
 
 <figure class="post-illustration" id="figure-7">
   <img src="/static/img/blog/lbo-fig07.svg" alt="Normalized heat kernel on the unit sphere against geodesic distance for t = 0.002, 0.01 and 0.05" loading="lazy">
@@ -361,8 +362,15 @@ The two coincide in the plane but not on a general surface. The heat kernel diff
 
 - **Curvature.** The exact small-time expansion is $h_t(x,y)\approx(4\pi t)^{-1}e^{-d^2/4t}\,(u_0+t\,u_1+\cdots)$, and the correction terms depend on the curvature. For example, $h_t(x,x)\approx\frac{1}{4\pi t}\big(1+\tfrac{K(x)}{3}t\big)$, where $K$ is the Gaussian curvature: on a sphere ($K>0$) the heat stays slightly more concentrated than in the plane, and on a saddle ($K\lt 0$) it spreads slightly more.
 - **Global effects.** On a closed surface the kernel tends to the constant $1/\mathrm{Area}$ as $t\to\infty$ ([Section 5.2](#52-the-heat-kernel)), whereas the planar Gaussian tends to zero, and if there are several shortest paths between two points (as on a torus), their contributions add.
-- **Distance.** A Gaussian in the ambient Euclidean distance, as used in 3D Gaussian Splatting, assigns weight to points that are close in space but far along the surface (across a thin fold or between two sheets). The heat kernel sees only the surface.
-- **Positive definiteness.** The heat kernel $h_t(x,y)$ is a positive-definite kernel on every surface, whereas the Gaussian of the geodesic distance, $\exp(-d_M^2/2\sigma^2)$, is not positive definite for all bandwidths on a curved surface; hence they cannot be used interchangeably in kernel methods.
+- **Distance.** A Gaussian in the ambient Euclidean distance, as used in 3D Gaussian Splatting <a id="ref-kerbl2023-54" href="#ref-kerbl2023">[Kerbl et al., 2023]</a>, assigns weight to points that are close in space but far along the surface (across a thin fold or between two sheets). The heat kernel sees only the surface.
+- **Positive definiteness.** The heat kernel $h_t(x,y)$ is a positive-definite kernel on every surface, whereas the Gaussian of the geodesic distance, $\exp(-d_M^2/2\sigma^2)$, is not positive definite for all bandwidths on a curved surface <a id="ref-feragen2015-54" href="#ref-feragen2015">[Feragen et al., 2015]</a>; hence they cannot be used interchangeably in kernel methods.
 - **Numerics.** Truncating the eigen-expansion to $K$ terms produces ringing and small negative values (visible in [Figure 6](#figure-6)), which the exact kernel does not have.
 
 In practice, the approximation “heat kernel $\approx$ geodesic Gaussian” is accurate when $t$ is small compared with the squared radius of curvature and the squared size of the surface features.
+
+## References
+
+* <a id="ref-foti2026"></a>Simone Foti, Caner Korkmaz, Stefanos Zafeiriou, and Tolga Birdal. Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat. In *European Conference on Computer Vision (ECCV)*, 2026. arXiv:2609.07557. [<a href="#ref-foti2026-intro">Intro</a>]
+* <a id="ref-kerbl2023"></a>Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. 3D Gaussian Splatting for Real-Time Radiance Field Rendering. *ACM Transactions on Graphics (TOG)*, 42(4):1–14, 2023. [<a href="#ref-kerbl2023-2">2</a>, <a href="#ref-kerbl2023-54">5.4</a>]
+* <a id="ref-varadhan1967"></a>S. R. S. Varadhan. On the Behavior of the Fundamental Solution of the Heat Equation with Variable Coefficients. *Communications on Pure and Applied Mathematics*, 20(2):431–455, 1967. [<a href="#ref-varadhan1967-53">5.3</a>]
+* <a id="ref-feragen2015"></a>Aasa Feragen, François Lauze, and Søren Hauberg. Geodesic Exponential Kernels: When Curvature and Linearity Conflict. In *IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2015. [<a href="#ref-feragen2015-54">5.4</a>]
