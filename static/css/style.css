@@ -10,7 +10,6 @@
     --ground-raised: #f5f1e5;
     --ink: #14130f;
     --ink-soft: #55503f;
-    --ink-caption: #55503f;
     --ink-faint: #8d876e;
     --red: #d81e05;
     --blue: #0060a9;
@@ -31,7 +30,6 @@
       --ground-raised: #211f16;
       --ink: #f3efe0;
       --ink-soft: #b3ac93;
-      --ink-caption: #d3ceba; /* midway between --ink-soft and --ink */
       --ink-faint: #756e57;
       --red: #ff5a3c;
       --blue: #4fa8e8;
@@ -51,7 +49,6 @@
     --ground-raised: #211f16;
     --ink: #f3efe0;
     --ink-soft: #b3ac93;
-    --ink-caption: #d3ceba; /* midway between --ink-soft and --ink */
     --ink-faint: #756e57;
     --red: #ff5a3c;
     --blue: #4fa8e8;
@@ -674,7 +671,7 @@
   .post-body .post-illustration figcaption {
     margin-top: 0.6rem;
     font-size: 0.85rem;
-    color: var(--ink-caption);
+    color: var(--ink-soft); /* same as the Summary box (blockquote) */
     font-style: italic;
     line-height: 1.4;
   }
