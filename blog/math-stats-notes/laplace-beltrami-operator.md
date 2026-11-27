@@ -65,7 +65,7 @@ $$
 \frac{\partial u}{\partial t}=\Delta u,\qquad u(\cdot,0)=u_0.\tag{3}
 $$
 
-Heat flows from hot to cold, and the more a point differs from its surroundings, the faster its temperature changes. Thus the rate of change $\partial u/\partial t$ is proportional to the deviation from the neighbor average, which by Section 1 is proportional to $\Delta u$. The constant of proportionality depends only on the material and on the unit in which time is measured, so we choose the unit of time that makes it 1. Hence a point that is hotter than its neighbors ($\Delta u\lt 0$) cools, a point that is colder ($\Delta u>0$) warms, and the profile becomes smoother over time. Because the equation prescribes only how the temperature changes, the starting temperature $u_0$ at $t=0$ must also be given; together they determine the solution uniquely.
+Heat flows from hot to cold, and the more a point differs from its surroundings, the faster its temperature changes. Thus the rate of change $\partial u/\partial t$ is proportional to the deviation from the neighbor average, which by [Section 1](#1-intuition-deviation-from-the-local-average) is proportional to $\Delta u$. The constant of proportionality depends only on the material and on the unit in which time is measured, so we choose the unit of time that makes it 1. Hence a point that is hotter than its neighbors ($\Delta u\lt 0$) cools, a point that is colder ($\Delta u>0$) warms, and the profile becomes smoother over time. Because the equation prescribes only how the temperature changes, the starting temperature $u_0$ at $t=0$ must also be given; together they determine the solution uniquely.
 
 If all heat initially sits at a single point $\mathbf{y}$ ($u_0$ is the Dirac delta at $\mathbf{y}$), the solution $u$ in Euclidean space $\mathbb{R}^n$ is the familiar **Gaussian**. Since it depends on the source $\mathbf{y}$ as well, we give it its own name, the **heat kernel** $h_t(\mathbf{x},\mathbf{y})$:
 
@@ -83,7 +83,7 @@ $$
 \Delta_M f=\operatorname{div}_M\!\big(\nabla_M f\big)\tag{5}
 $$
 
-We write $\operatorname{div}_M$ rather than $\nabla_M\cdot$ because on a surface the divergence is not a literal dot product with $\nabla_M$: as Section 3.4 shows, it also involves the factor $\sqrt{|\mathbf{G}|}$ that accounts for how the area of a coordinate cell varies from point to point.
+We write $\operatorname{div}_M$ rather than $\nabla_M\cdot$ because on a surface the divergence is not a literal dot product with $\nabla_M$: as [Section 3.4](#34-the-divergence) shows, it also involves the factor $\sqrt{|\mathbf{G}|}$ that accounts for how the area of a coordinate cell varies from point to point.
 
 ### 3.1 Coordinates and tangent vectors
 
@@ -141,7 +141,7 @@ $$
 
 The three-dimensional vectors $\mathbf{X}_i$, which change when the surface is moved or bent in space, enter only through the dot products $g_{ij}$, which is why the length of every curve, and hence every distance and geodesic, is determined by $\mathbf{G}$ alone.
 
-Since $\Delta_M$ is built from $\mathbf{G}$ alone, it is intrinsic as well: it does not change when the surface is bent without stretching (Section 4.2). For a triangle mesh, the intrinsic data are the edge lengths.
+Since $\Delta_M$ is built from $\mathbf{G}$ alone, it is intrinsic as well: it does not change when the surface is bent without stretching ([Section 4.2](#42-properties-used-later)). For a triangle mesh, the intrinsic data are the edge lengths.
 
 **Example (unit sphere).** Take $\mathbf{X}(\theta,\varphi)=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)$ with $\theta\in(0,\pi)$. Then
 
@@ -161,15 +161,15 @@ A step $d\theta$ always moves a distance $d\theta$, whereas a step $d\varphi$ mo
 
 In flat space the gradient is simply the vector of partial derivatives. On a surface this fails, because the partial derivatives $\partial_if:=\partial f/\partial u^i$ (the subscript names the variable of differentiation; likewise $\partial_\theta f=\partial f/\partial\theta$ and $\partial_tu=\partial u/\partial t$) measure the change of $f$ per unit *coordinate* step, and a unit coordinate step has different physical lengths at different places ([Figure 2](#figure-2)). The gradient must instead point in the direction of steepest ascent *measured in physical length*. Its coordinate expression is derived in four steps.
 
-**Step 1: the rate of change along a direction.** Suppose a point moves on the surface along a curve with coordinates $u(t)=(u^1(t),u^2(t))$. Its velocity is the tangent vector $\mathbf{v}=\sum_i\dot u^i\mathbf{X}_i$, i.e. $v^i=\dot u^i$. By the chain rule, the rate of change of $f$ along the curve is
+**Step 1: the rate of change along a direction.** Suppose a point moves on the surface along a curve with coordinates $u(t)=(u^1(t),u^2(t))$. Its velocity is the tangent vector $\mathbf{v}=\mathbf{J}\dot u$, i.e. $[\mathbf{v}]=\dot u$. Let $\mathbf{s}:=(\partial_1f,\partial_2f)^\top$ be the column vector of partial derivatives. By the chain rule, the rate of change of $f$ along the curve is
 
 $$
-\frac{d}{dt}f\big(u(t)\big)=\sum_i\frac{\partial f}{\partial u^i}\,\frac{du^i}{dt}=\sum_i\partial_if\,\dot u^i=\sum_i\partial_if\,v^i=:df(\mathbf{v}).\tag{11}
+\frac{d}{dt}f\big(u(t)\big)=\sum_i\frac{\partial f}{\partial u^i}\,\frac{du^i}{dt}=\mathbf{s}^\top\dot u=\mathbf{s}^\top[\mathbf{v}]=:df(\mathbf{v}).\tag{11}
 $$
 
-This depends only on the velocity $\mathbf{v}$ and not on the particular curve. The map $df$, the *differential* of $f$, takes a tangent vector $\mathbf{v}$ and returns the rate of change of $f$ in the direction $\mathbf{v}$. In matrix form, $df(\mathbf{v})=(\partial_1f,\,\partial_2f)\,(v^1,v^2)^\top$, the row vector of partial derivatives times the components of $\mathbf{v}$; in one dimension this is simply $f'(x)\,v$.
+This depends only on the velocity $\mathbf{v}$ and not on the particular curve. The map $df$, the *differential* of $f$, takes a tangent vector $\mathbf{v}$ and returns the rate of change of $f$ in the direction $\mathbf{v}$. In matrix form, $df(\mathbf{v})=\mathbf{s}^\top[\mathbf{v}]$ is the row vector of partial derivatives times the components of $\mathbf{v}$; in one dimension this is simply $f'(x)\,v$.
 
-**Step 2: definition.** “Direction of steepest ascent” describes the gradient but does not tell us how to compute it. Instead, we characterize it by a property that can be written as an equation: its inner product with any direction should give the rate of change of $f$ in that direction. The gradient $\nabla f$ is thus defined as the vector in the tangent plane at the point (Section 3.1) such that
+**Step 2: definition.** “Direction of steepest ascent” describes the gradient but does not tell us how to compute it. Instead, we characterize it by a property that can be written as an equation: its inner product with any direction should give the rate of change of $f$ in that direction. The gradient $\nabla f$ is thus defined as the vector in the tangent plane at the point ([Section 3.1](#31-coordinates-and-tangent-vectors)) such that
 
 $$
 \langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=df(\mathbf{v})\qquad\text{for every tangent vector }\mathbf{v}.\tag{12}
@@ -192,7 +192,7 @@ $$
 >
 > where $\alpha$ is the angle between $\mathbf{v}$ and $\nabla f$, also measured with the metric. This argument does not assume anything about $\nabla f$ beyond (12), which holds for every $\mathbf{v}$; so the inequality is an upper bound on the slope in *every* direction. The bound is also attained, so it is the exact maximum rather than an overestimate: if $\nabla f\neq0$, the unit vector $\mathbf{v}^*=\nabla f/\lVert\nabla f\rVert_{\mathbf{G}}$ lies in the tangent plane, and for it (12) gives $df(\mathbf{v}^*)=\langle\nabla f,\nabla f\rangle_{\mathbf{G}}/\lVert\nabla f\rVert_{\mathbf{G}}=\lVert\nabla f\rVert_{\mathbf{G}}$. Equality holds exactly when $\cos\alpha=1$, so $\mathbf{v}^*$ is the only maximizing direction. Hence $\nabla f$ points in the direction of steepest ascent, and its length $\lVert\nabla f\rVert_{\mathbf{G}}$ is the steepest slope. (If $\nabla f=0$, then $df(\mathbf{v})=0$ for every $\mathbf{v}$: the point is flat to first order, as at a peak, a valley, or a saddle point; which of these it is depends on second derivatives, which the gradient does not see.) At the other extreme, for a direction $\mathbf{v}$ perpendicular to $\nabla f$ ($\alpha=90^\circ$), $df(\mathbf{v})=0$: moving along a level curve of $f$ does not change its value. ∎
 
-**Step 3: write both sides in components.** Let $\mathbf{w}=\big((\nabla f)^1,(\nabla f)^2\big)^\top$ be the unknown components of $\nabla f$ in the basis $\mathbf{X}_1,\mathbf{X}_2$, and let $\mathbf{s}=(\partial_1f,\partial_2f)^\top$ be the vector of partial derivatives. In this step and the next, $\mathbf{v}$ stands for the component vector $(v^1,v^2)^\top$. By the definition of the metric in Section 3.2, the left side of the defining identity is
+**Step 3: write both sides in components.** Let $\mathbf{w}=\big((\nabla f)^1,(\nabla f)^2\big)^\top$ be the unknown components of $\nabla f$ in the basis $\mathbf{X}_1,\mathbf{X}_2$, and let $\mathbf{s}$ be the vector of partial derivatives from Step 1. In this step and the next, $\mathbf{v}$ stands for the component vector $(v^1,v^2)^\top$. By the definition of the metric in [Section 3.2](#32-the-metric-how-coordinates-are-converted-into-lengths), the left side of the defining identity is
 
 $$
 \langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=\sum_{i,j}g_{ij}\,w^j\,v^i=\mathbf{v}^\top \mathbf{G}\mathbf{w},\qquad\text{and the right side is}\qquad df(\mathbf{v})=\sum_i\partial_if\,v^i=\mathbf{v}^\top \mathbf{s}.\tag{13}
@@ -206,7 +206,7 @@ $$
 (\nabla f)^k=\sum_jg^{kj}\,\partial_jf,\qquad\text{i.e.}\qquad\nabla f=\sum_k\Big(\sum_jg^{kj}\,\partial_jf\Big)\mathbf{X}_k.\tag{14}
 $$
 
-The equation $\mathbf{G}\mathbf{w}=\mathbf{s}$, in components $\sum_jg_{ij}(\nabla f)^j=\partial_if$, is also the form used in the derivation in Section 3.4.
+The equation $\mathbf{G}\mathbf{w}=\mathbf{s}$, in components $\sum_jg_{ij}(\nabla f)^j=\partial_if$, is also the form used in the derivation in [Section 3.4](#34-the-divergence).
 
 **Check on the sphere.** With $\mathbf{G}^{-1}=\operatorname{diag}(1,1/\sin^2\theta)$ we obtain $\nabla f=\partial_\theta f\,\mathbf{X}_\theta+\frac{\partial_\varphi f}{\sin^2\theta}\,\mathbf{X}_\varphi$. The two parts are orthogonal. Their lengths are $|\partial_\theta f|$ (because $\lVert \mathbf{X}_\theta\rVert=1$) and $\frac{|\partial_\varphi f|}{\sin^2\theta}\cdot\sin\theta=\frac{|\partial_\varphi f|}{\sin\theta}$ (because $\lVert \mathbf{X}_\varphi\rVert=\sin\theta$). The second value is the correct physical rate of change along a circle of latitude: moving a physical distance $s$ along it changes $\varphi$ by $s/\sin\theta$, so $f$ changes at the rate $\partial_\varphi f/\sin\theta$ per unit length. The same computation in the plane with polar coordinates ($\mathbf{G}=\operatorname{diag}(1,r^2)$) gives the familiar $\nabla f=\partial_rf\,\hat{\mathbf{e}}_r+\frac1r\partial_\varphi f\,\hat{\mathbf{e}}_\varphi$.
 
@@ -236,7 +236,7 @@ $$
 
 ### 3.5 The Laplace–Beltrami operator
 
-The Laplace–Beltrami operator is the divergence of the gradient, so both facts of Section 3.4 can be applied with $\mathbf{V}=\nabla f$. Inserting the gradient components $(\nabla f)^i=\sum_jg^{ij}\partial_jf$ into the coordinate expression (16) gives
+The Laplace–Beltrami operator is the divergence of the gradient, so both facts of [Section 3.4](#34-the-divergence) can be applied with $\mathbf{V}=\nabla f$. Inserting the gradient components $(\nabla f)^i=\sum_jg^{ij}\partial_jf$ into the coordinate expression (16) gives
 
 $$
 \boxed{\;\Delta_Mf=\operatorname{div}(\nabla f)=\frac{1}{\sqrt{|\mathbf{G}|}}\sum_{i,j}\partial_i\!\Big(\sqrt{|\mathbf{G}|}\,g^{ij}\,\partial_jf\Big)\;}\tag{17}
@@ -248,7 +248,7 @@ $$
 \int_M h\,\Delta_Mf\,dA=-\int_M\langle\nabla h,\nabla f\rangle\,dA\qquad\text{for all test functions }h.\tag{18}
 $$
 
-The two forms play different roles. The coordinate formula is convenient for computing by hand on simple surfaces; for example, with the sphere metric of Section 3.2 it gives the familiar spherical Laplacian $\Delta_{S^2}f=\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta f)+\frac{1}{\sin^2\theta}\partial_\varphi^2f$. The weak form refers to no coordinates and involves only first derivatives; it is the form that Section 6 discretizes into the mesh matrices $\mathbf{W}$ and $\mathbf{M}$, on which HKTex is built. Two sanity checks of the coordinate formula:
+The two forms play different roles. The coordinate formula is convenient for computing by hand on simple surfaces; for example, with the sphere metric of [Section 3.2](#32-the-metric-how-coordinates-are-converted-into-lengths) it gives the familiar spherical Laplacian $\Delta_{S^2}f=\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta f)+\frac{1}{\sin^2\theta}\partial_\varphi^2f$. The weak form refers to no coordinates and involves only first derivatives; it is the form that Section 6 discretizes into the mesh matrices $\mathbf{W}$ and $\mathbf{M}$, on which HKTex is built. Two sanity checks of the coordinate formula:
 
 - **Flat plane, Cartesian coordinates.** $\mathbf{G}=\mathbf{I}$, so $|\mathbf{G}|=1$ and $\Delta=\partial_1^2+\partial_2^2$.
 - **Flat plane, polar coordinates.** $\mathbf{G}=\operatorname{diag}(1,r^2)$, so $\sqrt{|\mathbf{G}|}=r$ and $\Delta f=\frac1r\partial_r(r\,\partial_rf)+\frac1{r^2}\partial_\varphi^2f$, the familiar polar Laplacian. The same function $\Delta f$ is obtained in both coordinate systems, which illustrates coordinate independence.
@@ -342,7 +342,7 @@ Because the heat equation is linear, every initial condition is a superposition 
 
 ### 5.3 Relation to the Gaussian
 
-In the plane the same construction gives the Gaussian of Section 2. On a surface, for small $t$ the kernel still has a Gaussian shape, but in terms of the distance measured *along the surface*. This is made precise by Varadhan's formula:
+In the plane the same construction gives the Gaussian of [Section 2](#2-the-heat-equation-diffusion-driven-by-the-laplacian). On a surface, for small $t$ the kernel still has a Gaussian shape, but in terms of the distance measured *along the surface*. This is made precise by Varadhan's formula:
 
 $$
 \lim_{t\to0}\,-4t\,\log h_t(x,y)=d_M(x,y)^2.\tag{25}
@@ -360,7 +360,7 @@ To read this formula, note that taking the logarithm of the planar Gaussian and 
 The two coincide in the plane but not on a general surface. The heat kernel differs from a “Gaussian in geodesic distance” in the following ways.
 
 - **Curvature.** The exact small-time expansion is $h_t(x,y)\approx(4\pi t)^{-1}e^{-d^2/4t}\,(u_0+t\,u_1+\cdots)$, and the correction terms depend on the curvature. For example, $h_t(x,x)\approx\frac{1}{4\pi t}\big(1+\tfrac{K(x)}{3}t\big)$, where $K$ is the Gaussian curvature: on a sphere ($K>0$) the heat stays slightly more concentrated than in the plane, and on a saddle ($K\lt 0$) it spreads slightly more.
-- **Global effects.** On a closed surface the kernel tends to the constant $1/\mathrm{Area}$ as $t\to\infty$ (Section 5.2), whereas the planar Gaussian tends to zero, and if there are several shortest paths between two points (as on a torus), their contributions add.
+- **Global effects.** On a closed surface the kernel tends to the constant $1/\mathrm{Area}$ as $t\to\infty$ ([Section 5.2](#52-the-heat-kernel)), whereas the planar Gaussian tends to zero, and if there are several shortest paths between two points (as on a torus), their contributions add.
 - **Distance.** A Gaussian in the ambient Euclidean distance, as used in 3D Gaussian Splatting, assigns weight to points that are close in space but far along the surface (across a thin fold or between two sheets). The heat kernel sees only the surface.
 - **Positive definiteness.** The heat kernel $h_t(x,y)$ is a positive-definite kernel on every surface, whereas the Gaussian of the geodesic distance, $\exp(-d_M^2/2\sigma^2)$, is not positive definite for all bandwidths on a curved surface; hence they cannot be used interchangeably in kernel methods.
 - **Numerics.** Truncating the eigen-expansion to $K$ terms produces ringing and small negative values (visible in [Figure 6](#figure-6)), which the exact kernel does not have.
