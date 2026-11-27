@@ -109,7 +109,7 @@ $$
 \mathbf{G}^{-1}=(g^{ij}),\qquad \mathbf{G}^{-1}\mathbf{G}=\mathbf{I}.\tag{8}
 $$
 
-Notice that differential geometry texts usually write the metric in lowercase, as $g$, and its determinant as $|g|$.
+Differential geometry texts usually write the metric in lowercase, as $g$, and its determinant as $|g|$; we keep the matrix notation $\mathbf{G}$ and $|\mathbf{G}|$ throughout.
 
 <figure class="post-illustration" id="figure-2">
   <img src="/static/img/blog/lbo-fig02.svg" alt="Two equal-size coordinate patches A and B in the (theta, phi) grid, mapped onto a sphere where patch B near the pole is much narrower" loading="lazy">
@@ -146,10 +146,10 @@ Since $\Delta_M$ is built from $\mathbf{G}$ alone, it is intrinsic as well: it d
 **Example (unit sphere).** Take $\mathbf{X}(\theta,\varphi)=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)$ with $\theta\in(0,\pi)$. Then
 
 $$
-\mathbf{X}_\theta=(\cos\theta\cos\varphi,\ \cos\theta\sin\varphi,\ -\sin\theta),\qquad \mathbf{X}_\varphi=(-\sin\theta\sin\varphi,\ \sin\theta\cos\varphi,\ 0),\tag{9}
+\mathbf{J}=[\mathbf{X}_\theta\;\mathbf{X}_\varphi]=\begin{pmatrix}\cos\theta\cos\varphi&-\sin\theta\sin\varphi\\ \cos\theta\sin\varphi&\sin\theta\cos\varphi\\ -\sin\theta&0\end{pmatrix},\tag{9}
 $$
 
-and the inner products are $\mathbf{X}_\theta\!\cdot\!\mathbf{X}_\theta=\cos^2\theta+\sin^2\theta=1$, $\mathbf{X}_\varphi\!\cdot\!\mathbf{X}_\varphi=\sin^2\theta$, $\mathbf{X}_\theta\!\cdot\!\mathbf{X}_\varphi=0$. Hence
+and the entries of $\mathbf{G}=\mathbf{J}^\top\mathbf{J}$ are the inner products of its columns: $\mathbf{X}_\theta\!\cdot\!\mathbf{X}_\theta=\cos^2\theta+\sin^2\theta=1$, $\mathbf{X}_\varphi\!\cdot\!\mathbf{X}_\varphi=\sin^2\theta$, $\mathbf{X}_\theta\!\cdot\!\mathbf{X}_\varphi=0$. Hence
 
 $$
 \mathbf{G}=\begin{pmatrix}1&0\\0&\sin^2\theta\end{pmatrix},\qquad |\mathbf{G}|=\sin^2\theta,\qquad \mathbf{G}^{-1}=\begin{pmatrix}1&0\\0&1/\sin^2\theta\end{pmatrix}.\tag{10}
