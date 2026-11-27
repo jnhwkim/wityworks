@@ -36,7 +36,7 @@ This document introduces the Laplace–Beltrami operator (LBO) on curved surface
 
 ## 1. Intuition: deviation from the local average
 
-Consider a one-dimensional function $f(x)$. If the value at a point is **above** the average of its two neighbors, the point is a local peak; if it is **below**, the point is a local dip. This difference is expressed by the second derivative. Rewriting it as half of the step to the right minus the step to the left, and approximating each step by $h$ times the slope at its midpoint, gives
+Consider a one-dimensional function $f(x)$. If the value at a point is **above** the average of its two neighbors, the point is a local peak; if it is **below**, the point is a local dip. This difference is expressed by the second derivative:
 
 $$
 \begin{aligned}\frac{f(x+h)+f(x-h)}{2}-f(x)&=\frac{\big[f(x+h)-f(x)\big]-\big[f(x)-f(x-h)\big]}{2}\\[4pt]&\approx\frac{h\,f'\big(x+\frac{h}{2}\big)-h\,f'\big(x-\frac{h}{2}\big)}{2}\;\approx\;\frac{h^2}{2}\,f''(x)\end{aligned}\tag{1}
