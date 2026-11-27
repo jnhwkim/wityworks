@@ -55,7 +55,7 @@ $$
 \Delta f=\sum_{i=1}^{n}\frac{\partial^2 f}{\partial x_i^2}=\nabla\!\cdot\!\nabla f\quad(\text{the divergence of the gradient})\tag{2}
 $$
 
-The Laplacian is *isotropic*: it treats all directions alike, so its value does not depend on how the axes are oriented. Each second derivative depends on the axes, but their sum does not. The Laplacian filter used for edge detection in image processing is its discrete grid analogue.
+For a twice-differentiable $f$, the Laplacian is *isotropic*: it treats all directions alike, so its value does not depend on how the axes are oriented. Each second derivative depends on the axes, but their sum does not. Its discrete grid analogue is the Laplacian filter used for edge detection in image processing.
 
 ## 2. The heat equation: diffusion driven by the Laplacian
 
