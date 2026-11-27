@@ -106,7 +106,7 @@ $$
 The subscript $\mathbf{G}$ indicates that the inner product is computed from the coordinate components with the metric; its value equals the ordinary dot product $\mathbf{v}\cdot\mathbf{w}$ of the two tangent vectors in $\mathbb{R}^3$. Here $i,j\in\{1,2\}$ index the **coordinate directions** $u^1,u^2$. The symbol $g_{ij}$ denotes the $(i,j)$ *entry* of the symmetric positive-definite $2\times2$ matrix $\mathbf{G}=(g_{ij})$, which we call the **metric**. Since the tangent vectors $\mathbf{X}_i$ change from point to point, so do the entries $g_{ij}$, that is, $\mathbf{G}=\mathbf{G}(u)$; for brevity, we omit the argument $u$ and simply write $\mathbf{G}$ and $g_{ij}$. In matrix form, $\mathbf{G}=\mathbf{J}^\top \mathbf{J}$, where $\mathbf{J}=[\mathbf{X}_1\;\mathbf{X}_2]\in\mathbb{R}^{3\times2}$ is the Jacobian of the parametrization. Since $\mathbf{v}=\mathbf{J}[\mathbf{v}]$, this gives $[\mathbf{v}]^\top\mathbf{G}\,[\mathbf{w}]=(\mathbf{J}[\mathbf{v}])^\top(\mathbf{J}[\mathbf{w}])=\mathbf{v}\cdot\mathbf{w}$. Two further objects derived from $\mathbf{G}$ are used below: the determinant $|\mathbf{G}|:=\det\mathbf{G}$, and the inverse matrix $\mathbf{G}^{-1}$, whose entries are written with *upper* indices,
 
 $$
-\mathbf{G}^{-1}=(g^{ij}),\qquad\text{i.e.}\quad \sum_{j}g^{ij}g_{jk}=\delta^i_k.\tag{8}
+\mathbf{G}^{-1}=(g^{ij}),\qquad \mathbf{G}^{-1}\mathbf{G}=\mathbf{I}.\tag{8}
 $$
 
 Notice that differential geometry texts usually write the metric in lowercase, as $g$, and its determinant as $|g|$.
