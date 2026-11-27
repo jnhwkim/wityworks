@@ -573,8 +573,13 @@
               number.className = "toc-number";
               number.textContent = match[1];
               link.textContent = "";
+              // One wrapper keeps the label a single grid cell even after
+              // KaTeX splits inline math into separate nodes.
+              var label = document.createElement("span");
+              label.className = "toc-label";
+              label.textContent = match[2];
               link.appendChild(number);
-              link.appendChild(document.createTextNode(match[2]));
+              link.appendChild(label);
             });
           }
         }
