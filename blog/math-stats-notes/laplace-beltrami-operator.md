@@ -67,10 +67,10 @@ $$
 
 Heat flows from hot to cold, and the more a point differs from its surroundings, the faster its temperature changes. Thus the rate of change $\partial u/\partial t$ is proportional to the deviation from the neighbor average, which by Section 1 is proportional to $\Delta u$. The constant of proportionality depends only on the material and on the unit in which time is measured, so we choose the unit of time that makes it 1. Hence a point that is hotter than its neighbors ($\Delta u\lt 0$) cools, a point that is colder ($\Delta u>0$) warms, and the profile becomes smoother over time. Because the equation prescribes only how the temperature changes, the starting temperature $u_0$ at $t=0$ must also be given; together they determine the solution uniquely.
 
-If all heat initially sits at a single point $\mathbf{y}$ ($u_0$ is the Dirac delta at $\mathbf{y}$), the solution in Euclidean space $\mathbb{R}^n$ is the familiar **Gaussian**, called the **heat kernel**:
+If all heat initially sits at a single point $\mathbf{y}$ ($u_0$ is the Dirac delta at $\mathbf{y}$), the solution $u$ in Euclidean space $\mathbb{R}^n$ is the familiar **Gaussian**. Since it depends on the source $\mathbf{y}$ as well, we give it its own name, the **heat kernel** $h_t(\mathbf{x},\mathbf{y})$:
 
 $$
-h_t(\mathbf{x},\mathbf{y})=(4\pi t)^{-n/2}\exp\!\Big(-\frac{\lVert \mathbf{x}-\mathbf{y}\rVert^2}{4t}\Big).\tag{4}
+u(\mathbf{x},t)=h_t(\mathbf{x},\mathbf{y})=(4\pi t)^{-n/2}\exp\!\Big(-\frac{\lVert \mathbf{x}-\mathbf{y}\rVert^2}{4t}\Big).\tag{4}
 $$
 
 Its integral equals 1 for every $t$ (heat is conserved), and $t$ acts as both time and blur size: the variance is $2t$ per axis. The “Gaussians” in 3D Gaussian Splatting are functions of the same form, generalized to an arbitrary (anisotropic) covariance matrix and without the normalizing constant. Heat Kernel Textures (HKTex) transfers this construction **onto the surface**.
