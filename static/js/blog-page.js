@@ -232,6 +232,47 @@
     }
   }
 
+  // Blog SVG figures are swapped from <img> to inline <svg> so the page's
+  // theme tokens (style.css, .post-figure-svg) can recolor them for light
+  // and dark mode; an <img> can't see the site's data-theme toggle. The
+  // markdown keeps plain <img> tags, so RSS and failed fetches still work.
+  function inlineSvgFigures(root) {
+    var images = root.querySelectorAll(
+      '.post-illustration img[src^="/static/img/blog/"][src$=".svg"]',
+    );
+    Array.prototype.forEach.call(images, function (img) {
+      fetch(img.getAttribute("src"))
+        .then(function (res) {
+          if (!res.ok) throw new Error("fetch failed");
+          return res.text();
+        })
+        .then(function (text) {
+          var doc = new DOMParser().parseFromString(text, "image/svg+xml");
+          var svg = doc.documentElement;
+          if (!svg || svg.nodeName !== "svg" || doc.querySelector("parsererror")) {
+            return;
+          }
+          svg
+            .querySelectorAll("script, foreignObject, metadata")
+            .forEach(function (el) {
+              el.remove();
+            });
+          svg.querySelectorAll("*").forEach(function (el) {
+            Array.prototype.slice.call(el.attributes).forEach(function (a) {
+              if (/^on/i.test(a.name)) el.removeAttribute(a.name);
+            });
+          });
+          svg.removeAttribute("width");
+          svg.removeAttribute("height");
+          svg.classList.add("post-figure-svg");
+          svg.setAttribute("role", "img");
+          svg.setAttribute("aria-label", img.getAttribute("alt") || "");
+          img.replaceWith(document.importNode(svg, true));
+        })
+        .catch(function () {});
+    });
+  }
+
   function categoryList(activeSlug) {
     var ul = document.createElement("ul");
     ul.className = "cat-list";
@@ -538,6 +579,7 @@
           : escapeHtml(parsed.body);
 
         resolvePostImagePaths(body);
+        inlineSvgFigures(body);
 
         var coverSource = parsed.data.cover || entry.cover;
         if (coverSource) {

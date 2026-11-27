@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" xmlns:c2pa="http://c2pa.org/manifest">
-<g stroke-width="0.5" stroke-linejoin="round">
+<g class="fig-data" stroke-width="0.5" stroke-linejoin="round">
 <path d="M230.3 160.6L229.7 163.0L231.8 155.7Z" fill="#7a99b0" stroke="#7a99b0"/>
 <path d="M147.0 26.5L139.5 25.4L146.6 26.4Z" fill="#ca4b39" stroke="#ca4b39"/>
 <path d="M50.5 61.5L45.9 67.1L48.4 64.1Z" fill="#b75749" stroke="#b75749"/>
@@ -2563,7 +2563,7 @@
 </g>
 <circle cx="130.0" cy="130.0" r="105" fill="none" stroke="#55503f" stroke-width="0.8"/>
 <text x="130.0" y="270.0" fill="#14130f" font-size="16" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">&#8467; = 1,  &#955; = 2</text>
-<g stroke-width="0.5" stroke-linejoin="round">
+<g class="fig-data" stroke-width="0.5" stroke-linejoin="round">
 <path d="M460.3 160.6L459.7 163.0L461.8 155.7Z" fill="#c69f99" stroke="#c69f99"/>
 <path d="M377.0 26.5L369.5 25.4L376.6 26.4Z" fill="#4d86b1" stroke="#4d86b1"/>
 <path d="M280.5 61.5L275.9 67.1L278.4 64.1Z" fill="#c09089" stroke="#c09089"/>
@@ -5127,7 +5127,7 @@
 </g>
 <circle cx="360.0" cy="130.0" r="105" fill="none" stroke="#55503f" stroke-width="0.8"/>
 <text x="360.0" y="270.0" fill="#14130f" font-size="16" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">&#8467; = 2,  &#955; = 6</text>
-<g stroke-width="0.5" stroke-linejoin="round">
+<g class="fig-data" stroke-width="0.5" stroke-linejoin="round">
 <path d="M690.3 160.6L689.7 163.0L691.8 155.7Z" fill="#c7a5a0" stroke="#c7a5a0"/>
 <path d="M607.0 26.5L599.5 25.4L606.6 26.4Z" fill="#216ba2" stroke="#216ba2"/>
 <path d="M510.5 61.5L505.9 67.1L508.4 64.1Z" fill="#c6afab" stroke="#c6afab"/>

@@ -699,6 +699,36 @@
     }
   }
 
+  /* Inline SVG figures (blog-page.js inlineSvgFigures): transparent, and
+     the figure palette is the site palette, so each hex is repointed at its
+     theme token. Author CSS beats SVG presentation attributes, so the files
+     stay plain hex and still render as-is in RSS or as a standalone <img>. */
+  .post-body .post-illustration .post-figure-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+  .post-figure-svg [fill="#14130f"] { fill: var(--ink); }
+  .post-figure-svg [fill="#55503f"] { fill: var(--ink-soft); }
+  .post-figure-svg [fill="#8d876e"] { fill: var(--ink-faint); }
+  .post-figure-svg [fill="#d8d0b3"] { fill: var(--line-soft); }
+  .post-figure-svg [fill="#f5f1e5"] { fill: var(--ground-raised); }
+  .post-figure-svg [fill="#d81e05"] { fill: var(--red); }
+  .post-figure-svg [fill="#0060a9"] { fill: var(--blue); }
+  .post-figure-svg [stroke="#14130f"] { stroke: var(--ink); }
+  .post-figure-svg [stroke="#55503f"] { stroke: var(--ink-soft); }
+  .post-figure-svg [stroke="#8d876e"] { stroke: var(--ink-faint); }
+  .post-figure-svg [stroke="#d8d0b3"] { stroke: var(--line-soft); }
+  .post-figure-svg [stroke="#d81e05"] { stroke: var(--red); }
+  .post-figure-svg [stroke="#0060a9"] { stroke: var(--blue); }
+  /* Data colormaps (shaded meshes) keep their colors; just take the glare
+     off their near-white regions on a dark ground. */
+  [data-theme="dark"] .post-figure-svg .fig-data { opacity: 0.85; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .post-figure-svg .fig-data { opacity: 0.85; }
+  }
+
   /* End-of-article mark: a geometric dagger built from straight rects (not
      the typographic † glyph, which already means "co-corresponding author"
      in .pub-meta — reusing it here would misread as a footnote). Sits on
