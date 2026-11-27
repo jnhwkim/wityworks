@@ -55,7 +55,7 @@ $$
 \Delta f=\sum_{i=1}^{n}\frac{\partial^2 f}{\partial x_i^2}=\nabla\!\cdot\!\nabla f\quad(\text{the divergence of the gradient})\tag{2}
 $$
 
-Note that this comparison is *isotropic*, that is, invariant to direction and rotation. The Laplacian filter used for edge detection in image processing is its discrete grid analogue.
+The Laplacian is *isotropic*: it treats all directions alike, so its value does not depend on how the axes are oriented. Each second derivative depends on the axes, but their sum does not. The Laplacian filter used for edge detection in image processing is its discrete grid analogue.
 
 ## 2. The heat equation: diffusion driven by the Laplacian
 
