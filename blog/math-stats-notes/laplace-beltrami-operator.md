@@ -93,7 +93,7 @@ $$
 \mathbf{X}_1=\frac{\partial \mathbf{X}}{\partial u^1},\qquad \mathbf{X}_2=\frac{\partial \mathbf{X}}{\partial u^2}\tag{6}
 $$
 
-are tangent to the surface and span the tangent plane at each point. In general they are neither orthogonal nor of unit length. Every tangent vector can be written as $\mathbf{v}=v^1\mathbf{X}_1+v^2\mathbf{X}_2$, where $(v^1,v^2)$ are its *coordinate components*. We collect them in the column vector $[\mathbf{v}]:=(v^1,v^2)^\top\in\mathbb{R}^2$.
+are tangent to the surface and span the tangent plane at each point. In general they are neither orthogonal nor of unit length. Every tangent vector can be written as $\mathbf{v}=v^1\mathbf{X}_1+v^2\mathbf{X}_2$, where the column vector $[\mathbf{v}]:=(v^1,v^2)^\top\in\mathbb{R}^2$ collects its *coordinate components*.
 
 ### 3.2 The metric: how coordinates are converted into lengths
 
@@ -118,8 +118,8 @@ Notice that differential geometry texts usually write the metric in lowercase, a
 
 **How a matrix can describe geodesics.** The matrix $\mathbf{G}$ does not store geodesics explicitly; it is the rule for measuring lengths, and every length-related quantity, including geodesics, is derived from it:
 
-- the length of a tangent vector: $\lVert \mathbf{v}\rVert_{\mathbf{G}}^2=\langle\mathbf{v},\mathbf{v}\rangle_{\mathbf{G}}=\sum_{i,j}g_{ij}v^iv^j$;
-- the length of a curve $t\mapsto u(t)=\big(u^1(t),u^2(t)\big)$: $L=\int\sqrt{\sum_{i,j}g_{ij}(u(t))\,\dot u^i\dot u^j}\;dt$, where $\dot u^i=du^i/dt$ is the rate of change of the $i$-th coordinate along the curve, so that $\sum_i\dot u^i\mathbf{X}_i$ is the velocity vector and the integrand is its length;
+- the length of a tangent vector: $\lVert \mathbf{v}\rVert_{\mathbf{G}}^2=\langle\mathbf{v},\mathbf{v}\rangle_{\mathbf{G}}=[\mathbf{v}]^\top\mathbf{G}\,[\mathbf{v}]$;
+- the length of a curve $t\mapsto u(t)=\big(u^1(t),u^2(t)\big)$: $L=\int\sqrt{\dot u^\top\mathbf{G}(u(t))\,\dot u}\;dt$, where $\dot u=du/dt=(\dot u^1,\dot u^2)^\top$ is the rate of change of the coordinates along the curve, so that $\mathbf{J}\dot u$ is the velocity vector and the integrand is its length;
 - the distance $d_M(x,y)$: the minimum of $L$ over all curves from $x$ to $y$; a **geodesic** is a curve that locally minimizes $L$, the analogue of a straight line on the surface;
 - the area element: $dA=\sqrt{|\mathbf{G}|}\,du^1du^2$, since $\sqrt{\det\mathbf{G}}$ is the area of the parallelogram spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$.
 
@@ -128,13 +128,13 @@ Notice that differential geometry texts usually write the metric in lowercase, a
 > The curve $t\mapsto u(t)$ in coordinates traces the space curve $\boldsymbol{\gamma}(t)=\mathbf{X}\big(u(t)\big)\in\mathbb{R}^3$ on the surface. Its length is the ordinary arc length $L=\int\lVert\dot{\boldsymbol{\gamma}}(t)\rVert\,dt$, the limit of the lengths $\sum_k\lVert\boldsymbol{\gamma}(t_{k+1})-\boldsymbol{\gamma}(t_k)\rVert\approx\sum_k\lVert\dot{\boldsymbol{\gamma}}(t_k)\rVert\,\Delta t$ of inscribed polygons. By the chain rule, the velocity is
 >
 > $$
-\dot{\boldsymbol{\gamma}}(t)=\sum_i\frac{\partial\mathbf{X}}{\partial u^i}\,\frac{du^i}{dt}=\sum_i\dot u^i\,\mathbf{X}_i,
+\dot{\boldsymbol{\gamma}}(t)=\sum_i\frac{\partial\mathbf{X}}{\partial u^i}\,\frac{du^i}{dt}=\sum_i\dot u^i\,\mathbf{X}_i=\mathbf{J}\dot u,
 $$
 >
 > so its squared length is
 >
 > $$
-\lVert\dot{\boldsymbol{\gamma}}\rVert^2=\Big(\sum_i\dot u^i\mathbf{X}_i\Big)\cdot\Big(\sum_j\dot u^j\mathbf{X}_j\Big)=\sum_{i,j}\dot u^i\dot u^j\,\mathbf{X}_i\cdot\mathbf{X}_j=\sum_{i,j}g_{ij}\,\dot u^i\dot u^j.
+\lVert\dot{\boldsymbol{\gamma}}\rVert^2=\Big(\sum_i\dot u^i\mathbf{X}_i\Big)\cdot\Big(\sum_j\dot u^j\mathbf{X}_j\Big)=\sum_{i,j}\dot u^i\dot u^j\,\mathbf{X}_i\cdot\mathbf{X}_j=\sum_{i,j}g_{ij}\,\dot u^i\dot u^j=\dot u^\top\mathbf{G}\,\dot u.
 $$
 >
 > Taking the square root and integrating over $t$ gives the formula for $L$. ∎
