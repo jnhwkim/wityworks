@@ -240,8 +240,8 @@
     var images = root.querySelectorAll(
       '.post-illustration img[src^="/static/img/blog/"][src$=".svg"]',
     );
-    Array.prototype.forEach.call(images, function (img) {
-      fetch(img.getAttribute("src"))
+    var pending = Array.prototype.map.call(images, function (img) {
+      return fetch(img.getAttribute("src"))
         .then(function (res) {
           if (!res.ok) throw new Error("fetch failed");
           return res.text();
@@ -271,6 +271,17 @@
         })
         .catch(function () {});
     });
+    return Promise.all(pending);
+  }
+
+  // The post body is rendered after load, so the browser's own jump to a
+  // URL fragment (#figure-4, a heading id) finds nothing; redo it here.
+  function scrollToHash() {
+    if (!location.hash) return;
+    var target = document.getElementById(
+      decodeURIComponent(location.hash.slice(1)),
+    );
+    if (target) target.scrollIntoView();
   }
 
   function categoryList(activeSlug) {
@@ -579,7 +590,8 @@
           : escapeHtml(parsed.body);
 
         resolvePostImagePaths(body);
-        inlineSvgFigures(body);
+        // Inline SVGs change figure heights, so re-anchor once they land.
+        inlineSvgFigures(body).then(scrollToHash);
 
         var coverSource = parsed.data.cover || entry.cover;
         if (coverSource) {
@@ -658,6 +670,7 @@
         content.appendChild(actions);
 
         renderMath(body);
+        scrollToHash();
       })
       .catch(function () {
         renderPrivateNotice("This post couldn't be loaded.");

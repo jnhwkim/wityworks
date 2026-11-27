@@ -42,7 +42,7 @@ $$
 \begin{aligned}\frac{f(x+h)+f(x-h)}{2}-f(x)&=\frac{\big[f(x+h)-f(x)\big]-\big[f(x)-f(x-h)\big]}{2}\\[4pt]&\approx\frac{h\,f'\big(x+\frac{h}{2}\big)-h\,f'\big(x-\frac{h}{2}\big)}{2}\;\approx\;\frac{h^2}{2}\,f''(x)\end{aligned}\tag{1}
 $$
 
-The numerator is $h$ times the change of slope over a distance $h$, which is approximately $h^2f''(x)$. A straight line has the same slope on both sides and therefore lies exactly on the average of its neighbors. Thus $f''$ is negative at peaks and positive in valleys (Figure 1).
+The numerator is $h$ times the change of slope over a distance $h$, which is approximately $h^2f''(x)$. A straight line has the same slope on both sides and therefore lies exactly on the average of its neighbors. Thus $f''$ is negative at peaks and positive in valleys ([Figure 1](#figure-1)).
 
 <figure class="post-illustration" id="figure-1">
   <img src="/static/img/blog/lbo-fig01.svg" alt="A function f(x) with a marked peak and valley, and its second derivative below: negative at the peak, positive at the valley" loading="lazy">
@@ -97,7 +97,7 @@ are tangent to the surface and span the tangent plane at each point. Every tange
 
 ### 3.2 The metric: how coordinates are converted into lengths
 
-Coordinate components alone do not determine lengths. On a sphere, a step of $0.4$ rad in longitude covers a different physical distance at the equator than near a pole (Figure 2). The missing information is the **metric**, which gives the inner product of two tangent vectors $\mathbf{v},\mathbf{w}$ in terms of their coordinate components:
+Coordinate components alone do not determine lengths. On a sphere, a step of $0.4$ rad in longitude covers a different physical distance at the equator than near a pole ([Figure 2](#figure-2)). The missing information is the **metric**, which gives the inner product of two tangent vectors $\mathbf{v},\mathbf{w}$ in terms of their coordinate components:
 
 $$
 \langle \mathbf{v},\mathbf{w}\rangle_{\mathbf{G}}=\sum_{i,j=1}^{2}g_{ij}\,v^i w^j,\qquad g_{ij}:=\mathbf{X}_i\cdot \mathbf{X}_j\tag{7}
@@ -159,7 +159,7 @@ A step $d\theta$ always moves a distance $d\theta$, whereas a step $d\varphi$ mo
 
 ### 3.3 The gradient: why the inverse metric appears
 
-In flat space the gradient is simply the vector of partial derivatives. On a surface this fails, because the partial derivatives $\partial_if:=\partial f/\partial u^i$ (the subscript names the variable of differentiation; likewise $\partial_\theta f=\partial f/\partial\theta$ and $\partial_tu=\partial u/\partial t$) measure the change of $f$ per unit *coordinate* step, and a unit coordinate step has different physical lengths at different places (Figure 2). The gradient must instead point in the direction of steepest ascent *measured in physical length*. Its coordinate expression is derived in four steps.
+In flat space the gradient is simply the vector of partial derivatives. On a surface this fails, because the partial derivatives $\partial_if:=\partial f/\partial u^i$ (the subscript names the variable of differentiation; likewise $\partial_\theta f=\partial f/\partial\theta$ and $\partial_tu=\partial u/\partial t$) measure the change of $f$ per unit *coordinate* step, and a unit coordinate step has different physical lengths at different places ([Figure 2](#figure-2)). The gradient must instead point in the direction of steepest ascent *measured in physical length*. Its coordinate expression is derived in four steps.
 
 **Step 1: the rate of change along a direction.** Suppose a point moves on the surface along a curve with coordinates $u(t)=(u^1(t),u^2(t))$. Its velocity is the tangent vector $\mathbf{v}=\sum_i\dot u^i\mathbf{X}_i$, i.e. $v^i=\dot u^i$. By the chain rule, the rate of change of $f$ along the curve is
 
@@ -271,7 +271,7 @@ This is the analogue of $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ for a matrix, a
 
 **Example: the circle.** On a circle of circumference $2\pi$ with coordinate $x$, the Laplacian is $d^2/dx^2$, and $-\frac{d^2}{dx^2}\cos kx=k^2\cos kx$ (likewise for $\sin kx$). The eigenfunctions are $\cos kx$ and $\sin kx$ with eigenvalues $\lambda=k^2$, and expanding a function in them is the Fourier series. The eigenfunctions of $\Delta_M$ generalize this Fourier basis to an arbitrary surface.
 
-**Example: the sphere.** On the unit sphere the eigenvalues are $\ell(\ell+1)$ for $\ell=0,1,2,\dots$, each with multiplicity $2\ell+1$; the eigenfunctions are the spherical harmonics, for example the coordinate functions $x,y,z$ for $\ell=1$ (Figure 4). On a sphere mesh with about 10,000 vertices, the computed eigenvalues are $0$, three values $\approx2.000$, five values $\approx5.998$, and seven values $\approx11.989$, in agreement with $\ell(\ell+1)=2,6,12$. Multiplicity has a practical consequence: when an eigenvalue is repeated, any rotation within its eigenspace gives an equally valid set of eigenfunctions, so a numerical solver returns an arbitrary one. This is why HKTex has to align eigenbases that are computed separately (Section 7.4).
+**Example: the sphere.** On the unit sphere the eigenvalues are $\ell(\ell+1)$ for $\ell=0,1,2,\dots$, each with multiplicity $2\ell+1$; the eigenfunctions are the spherical harmonics, for example the coordinate functions $x,y,z$ for $\ell=1$ ([Figure 4](#figure-4)). On a sphere mesh with about 10,000 vertices, the computed eigenvalues are $0$, three values $\approx2.000$, five values $\approx5.998$, and seven values $\approx11.989$, in agreement with $\ell(\ell+1)=2,6,12$. Multiplicity has a practical consequence: when an eigenvalue is repeated, any rotation within its eigenspace gives an equally valid set of eigenfunctions, so a numerical solver returns an arbitrary one. This is why HKTex has to align eigenbases that are computed separately (Section 7.4).
 
 <figure class="post-illustration" id="figure-4">
   <img src="/static/img/blog/lbo-fig04.svg" alt="Three spheres colored red and blue by LBO eigenfunctions for l = 1, 2, 3, with more sign changes as l grows" loading="lazy">
@@ -318,7 +318,7 @@ $$
 
 The notation $e^{t\Delta}$ denotes the operator exponential, defined by this formula; in the discrete case it is the ordinary matrix exponential (Section 6.4). In words: **every frequency component decays independently, at a rate equal to its eigenvalue**. High frequencies (large $\lambda_k$) vanish quickly while low frequencies persist, so the signal becomes smoother with time. The $k=0$ component (the constant, with $\lambda_0=0$) never changes, so the average value is conserved.
 
-Figure 5 illustrates this on the circle, where the eigenfunctions are $\sin kx$ with $\lambda=k^2$. A square wave has the expansion $u_0=\frac4\pi\sum_{k\text{ odd}}\frac{\sin kx}{k}$, so the heat-flow solution is $u(x,t)=\frac4\pi\sum_{k\text{ odd}}e^{-k^2t}\frac{\sin kx}{k}$. The sharp corners of the square wave are carried by the high frequencies, which are damped first.
+[Figure 5](#figure-5) illustrates this on the circle, where the eigenfunctions are $\sin kx$ with $\lambda=k^2$. A square wave has the expansion $u_0=\frac4\pi\sum_{k\text{ odd}}\frac{\sin kx}{k}$, so the heat-flow solution is $u(x,t)=\frac4\pi\sum_{k\text{ odd}}e^{-k^2t}\frac{\sin kx}{k}$. The sharp corners of the square wave are carried by the high frequencies, which are damped first.
 
 <figure class="post-illustration" id="figure-5">
   <img src="/static/img/blog/lbo-fig05.svg" alt="Left: a square wave on a circle smoothing out under heat flow. Right: damping factor exp(-lambda t) against frequency for the same times" loading="lazy">
@@ -333,7 +333,7 @@ $$
 h_t(x,y)=\sum_ke^{-\lambda_kt}\,\phi_k(x)\,\phi_k(y).\tag{24}
 $$
 
-Because the heat equation is linear, every initial condition is a superposition of point sources, so $u(x,t)=\int_Mh_t(x,y)\,u_0(y)\,dA(y)$: running the heat flow is the same as blurring $u_0$ with the kernel $h_t$. Two limits clarify the role of $t$. As $t\to0$, all factors $e^{-\lambda_kt}$ tend to 1 and $h_t$ concentrates into the delta at $y$. As $t\to\infty$, only the $k=0$ term survives; since $\phi_0=1/\sqrt{\mathrm{Area}(M)}$ is constant, $h_t\to1/\mathrm{Area}(M)$: heat is conserved and eventually spreads uniformly over a closed surface. For intermediate $t$ the kernel is a bump around $y$ that widens with $t$ (Figure 6); on a curved or bumpy surface, heat diffuses along the surface rather than through the surrounding space.
+Because the heat equation is linear, every initial condition is a superposition of point sources, so $u(x,t)=\int_Mh_t(x,y)\,u_0(y)\,dA(y)$: running the heat flow is the same as blurring $u_0$ with the kernel $h_t$. Two limits clarify the role of $t$. As $t\to0$, all factors $e^{-\lambda_kt}$ tend to 1 and $h_t$ concentrates into the delta at $y$. As $t\to\infty$, only the $k=0$ term survives; since $\phi_0=1/\sqrt{\mathrm{Area}(M)}$ is constant, $h_t\to1/\mathrm{Area}(M)$: heat is conserved and eventually spreads uniformly over a closed surface. For intermediate $t$ the kernel is a bump around $y$ that widens with $t$ ([Figure 6](#figure-6)); on a curved or bumpy surface, heat diffuses along the surface rather than through the surrounding space.
 
 <figure class="post-illustration" id="figure-6">
   <img src="/static/img/blog/lbo-fig06.svg" alt="Normalized heat kernel spreading over a bumpy surface at increasing times" loading="lazy">
@@ -348,7 +348,7 @@ $$
 \lim_{t\to0}\,-4t\,\log h_t(x,y)=d_M(x,y)^2.\tag{25}
 $$
 
-To read this formula, note that taking the logarithm of the planar Gaussian and multiplying by $-4t$ leaves exactly $\lVert \mathbf{x}-\mathbf{y}\rVert^2$; Varadhan's formula states the same on a surface, with the geodesic distance $d_M$ in place of $\lVert \mathbf{x}-\mathbf{y}\rVert$. Equivalently, $h_t(x,y)\approx C\,e^{-d_M(x,y)^2/4t}$ for small $t$, up to a slowly varying prefactor $C$. This justifies the term *geodesic Gaussian* (Figure 7).
+To read this formula, note that taking the logarithm of the planar Gaussian and multiplying by $-4t$ leaves exactly $\lVert \mathbf{x}-\mathbf{y}\rVert^2$; Varadhan's formula states the same on a surface, with the geodesic distance $d_M$ in place of $\lVert \mathbf{x}-\mathbf{y}\rVert$. Equivalently, $h_t(x,y)\approx C\,e^{-d_M(x,y)^2/4t}$ for small $t$, up to a slowly varying prefactor $C$. This justifies the term *geodesic Gaussian* ([Figure 7](#figure-7)).
 
 <figure class="post-illustration" id="figure-7">
   <img src="/static/img/blog/lbo-fig07.svg" alt="Normalized heat kernel on the unit sphere against geodesic distance for t = 0.002, 0.01 and 0.05" loading="lazy">
@@ -363,6 +363,6 @@ The two coincide in the plane but not on a general surface. The heat kernel diff
 - **Global effects.** On a closed surface the kernel tends to the constant $1/\mathrm{Area}$ as $t\to\infty$ (Section 5.2), whereas the planar Gaussian tends to zero, and if there are several shortest paths between two points (as on a torus), their contributions add.
 - **Distance.** A Gaussian in the ambient Euclidean distance, as used in 3D Gaussian Splatting, assigns weight to points that are close in space but far along the surface (across a thin fold or between two sheets). The heat kernel sees only the surface.
 - **Positive definiteness.** The heat kernel $h_t(x,y)$ is a positive-definite kernel on every surface, whereas the Gaussian of the geodesic distance, $\exp(-d_M^2/2\sigma^2)$, is not positive definite for all bandwidths on a curved surface; hence they cannot be used interchangeably in kernel methods.
-- **Numerics.** Truncating the eigen-expansion to $K$ terms produces ringing and small negative values (visible in Figure 6), which the exact kernel does not have.
+- **Numerics.** Truncating the eigen-expansion to $K$ terms produces ringing and small negative values (visible in [Figure 6](#figure-6)), which the exact kernel does not have.
 
 In practice, the approximation “heat kernel $\approx$ geodesic Gaussian” is accurate when $t$ is small compared with the squared radius of curvature and the squared size of the surface features.
