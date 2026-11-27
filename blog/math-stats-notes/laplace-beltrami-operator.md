@@ -121,7 +121,7 @@ Differential geometry texts usually write the metric in lowercase, as $g$, and i
 - the length of a tangent vector: $\lVert \mathbf{v}\rVert_{\mathbf{G}}^2=\langle\mathbf{v},\mathbf{v}\rangle_{\mathbf{G}}=[\mathbf{v}]^\top\mathbf{G}\,[\mathbf{v}]$;
 - the length of a curve $t\mapsto u(t)=\big(u^1(t),u^2(t)\big)$: $L=\int\sqrt{\dot u^\top\mathbf{G}(u(t))\,\dot u}\;dt$, where $\dot u=du/dt=(\dot u^1,\dot u^2)^\top$ is the rate of change of the coordinates along the curve, so that $\mathbf{J}\dot u$ is the velocity vector and the integrand is its length;
 - the distance $d_M(x,y)$: the minimum of $L$ over all curves from $x$ to $y$; a **geodesic** is a curve that locally minimizes $L$, the analogue of a straight line on the surface;
-- the area element: $dA=\sqrt{|\mathbf{G}|}\,du^1du^2$, since $\sqrt{\det\mathbf{G}}$ is the area of the parallelogram spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$.
+- the area element: $dA=\sqrt{|\mathbf{G}|}\,du^1du^2$, since $\sqrt{|\mathbf{G}|}$ is the area of the parallelogram spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$.
 
 > **Proof: the length of a curve**
 >
