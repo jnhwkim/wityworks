@@ -1,0 +1,368 @@
+---
+title: Heat on a Surface, the Laplace–Beltrami Operator (Part 1)
+category: math-stats-notes
+categoryLabel: Math & Stats Notes
+date: 2026-11-27
+readTime: 25 min read
+summary: The Laplace–Beltrami operator measures how much a function on a surface deviates from the average of its neighbors. Part 1 builds it from the surface metric, shows that its eigenfunctions form a Fourier basis on the surface, and derives the heat kernel that Heat Kernel Textures (HKTex) uses as a geodesic Gaussian.
+visibility: public
+---
+
+This document introduces the Laplace–Beltrami operator (LBO) on curved surfaces, covering its geometric intuition, its definition, its discretization on triangle meshes, its anisotropic extension, and representative applications. The LBO is the core mechanism of [*Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat*](https://arxiv.org/abs/2609.07557) (HKTex), the Best Paper at ECCV 2026, and this document provides the background needed to understand that work.
+
+> **Summary**
+>
+> The Laplace–Beltrami operator (LBO) measures **how much a function on a surface deviates from the average of its neighbors**. The operator depends only on the surface's *metric*, the lengths and angles measured within the surface; such quantities are called *intrinsic* and do not change when the surface is bent without stretching. Hence the LBO does not depend on any coordinate system, such as a UV map, chosen to describe the surface. Its eigenfunctions form a Fourier basis on the surface, and its exponential $e^{t\Delta}$ is heat diffusion on the surface (a Gaussian blur that follows the geometry).
+
+*Part 1.* What the operator measures, how it is defined on a curved surface, its eigenfunctions, and the heat kernel that HKTex uses as a geodesic Gaussian.
+
+## Table of contents
+- [1. Intuition: deviation from the local average](#1-intuition-deviation-from-the-local-average)
+- [2. The heat equation: diffusion driven by the Laplacian](#2-the-heat-equation-diffusion-driven-by-the-laplacian)
+- [3. Moving to surfaces: the Laplace–Beltrami operator](#3-moving-to-surfaces-the-laplacebeltrami-operator)
+  - [3.1 Coordinates and tangent vectors](#31-coordinates-and-tangent-vectors)
+  - [3.2 The metric: how coordinates are converted into lengths](#32-the-metric-how-coordinates-are-converted-into-lengths)
+  - [3.3 The gradient: why the inverse metric appears](#33-the-gradient-why-the-inverse-metric-appears)
+  - [3.4 The divergence](#34-the-divergence)
+  - [3.5 The Laplace–Beltrami operator](#35-the-laplacebeltrami-operator)
+- [4. Eigenfunctions: a Fourier basis on the surface](#4-eigenfunctions-a-fourier-basis-on-the-surface)
+  - [4.1 Eigenfunctions and spectrum](#41-eigenfunctions-and-spectrum)
+  - [4.2 Properties used later](#42-properties-used-later)
+- [5. The heat kernel: a Gaussian on the surface](#5-the-heat-kernel-a-gaussian-on-the-surface)
+  - [5.1 Why heat decays each eigen-component by $e^{-\lambda_kt}$](#51-why-heat-decays-each-eigen-component-by-e-lambda-kt)
+  - [5.2 The heat kernel](#52-the-heat-kernel)
+  - [5.3 Relation to the Gaussian](#53-relation-to-the-gaussian)
+  - [5.4 Heat kernel versus Gaussian kernel](#54-heat-kernel-versus-gaussian-kernel)
+
+## 1. Intuition: deviation from the local average
+
+Consider a one-dimensional function $f(x)$. If the value at a point is **above** the average of its two neighbors, the point is a local peak; if it is **below**, the point is a local dip. This difference is expressed by the second derivative. Rewriting it as half of the step to the right minus the step to the left, and approximating each step by $h$ times the slope at its midpoint, gives
+
+$$
+\begin{aligned}\frac{f(x+h)+f(x-h)}{2}-f(x)&=\frac{\big[f(x+h)-f(x)\big]-\big[f(x)-f(x-h)\big]}{2}\\[4pt]&\approx\frac{h\,f'\big(x+\frac{h}{2}\big)-h\,f'\big(x-\frac{h}{2}\big)}{2}\;\approx\;\frac{h^2}{2}\,f''(x)\end{aligned}\tag{1}
+$$
+
+The numerator is $h$ times the change of slope over a distance $h$, which is approximately $h^2f''(x)$. A straight line has the same slope on both sides and therefore lies exactly on the average of its neighbors. Thus $f''$ is negative at peaks and positive in valleys (Figure 1).
+
+<figure class="post-illustration" id="figure-1">
+  <div class="figure-placeholder" role="img" aria-label="Figure 1 placeholder">Figure 1 · SVG in progress</div>
+  <figcaption>Figure 1. A function and its second derivative: negative at peaks, positive in valleys.</figcaption>
+</figure>
+
+In higher-dimensional Euclidean space, the **Laplacian** sums the second derivatives along every axis:
+
+$$
+\Delta f=\sum_{i=1}^{n}\frac{\partial^2 f}{\partial x_i^2}=\nabla\!\cdot\!\nabla f\quad(\text{the divergence of the gradient})\tag{2}
+$$
+
+Note that this comparison is *isotropic*, that is, invariant to direction and rotation. The Laplacian filter used for edge detection in image processing is its discrete grid analogue.
+
+## 2. The heat equation: diffusion driven by the Laplacian
+
+Consider a localized hot spot on a metal plate: heat spreads until the temperature profile becomes smooth. Let $u(\mathbf{x},t)$ denote the temperature at position $\mathbf{x}$ and time $t$. The heat equation links the rate of change in time to the spatial profile:
+
+$$
+\frac{\partial u}{\partial t}=\Delta u,\qquad u(\cdot,0)=u_0.\tag{3}
+$$
+
+Heat flows from hot to cold, and the more a point differs from its surroundings, the faster its temperature changes. Thus the rate of change $\partial u/\partial t$ is proportional to the deviation from the neighbor average, which by Section 1 is proportional to $\Delta u$. The constant of proportionality depends only on the material and on the unit in which time is measured, so we choose the unit of time that makes it 1. Hence a point that is hotter than its neighbors ($\Delta u\lt 0$) cools, a point that is colder ($\Delta u>0$) warms, and the profile becomes smoother over time. Because the equation prescribes only how the temperature changes, the starting temperature $u_0$ at $t=0$ must also be given; together they determine the solution uniquely.
+
+If all heat initially sits at a single point $\mathbf{y}$ ($u_0$ is the Dirac delta at $\mathbf{y}$), the solution in Euclidean space $\mathbb{R}^n$ is the familiar **Gaussian**, called the **heat kernel**:
+
+$$
+h_t(\mathbf{x},\mathbf{y})=(4\pi t)^{-n/2}\exp\!\Big(-\frac{\lVert \mathbf{x}-\mathbf{y}\rVert^2}{4t}\Big).\tag{4}
+$$
+
+Its integral equals 1 for every $t$ (heat is conserved), and $t$ acts as both time and blur size: the variance is $2t$ per axis. The “Gaussians” in 3D Gaussian Splatting are functions of the same form, generalized to an arbitrary (anisotropic) covariance matrix and without the normalizing constant. Heat Kernel Textures (HKTex) transfers this construction **onto the surface**.
+
+## 3. Moving to surfaces: the Laplace–Beltrami operator
+
+On a surface $M$ we cannot sum second derivatives along coordinate axes, because a surface has no global axes and motion along it follows curved paths. Instead, we generalize the form $\Delta=\nabla\cdot\nabla$ ("divergence of the gradient"). This requires three ingredients, which are developed step by step below: (i) a rule for measuring lengths and angles on the surface (the *metric*), (ii) the gradient, i.e. the direction of steepest ascent *as measured with that rule*, and (iii) the divergence, i.e. net outflow per unit area, with area measured by the same rule. The result is
+
+$$
+\Delta_M f=\operatorname{div}_M\!\big(\nabla_M f\big)\tag{5}
+$$
+
+We write $\operatorname{div}_M$ rather than $\nabla_M\cdot$ because on a surface the divergence is not a literal dot product with $\nabla_M$: as Section 3.4 shows, it also involves the factor $\sqrt{|\mathbf{G}|}$ that accounts for how the area of a coordinate cell varies from point to point.
+
+### 3.1 Coordinates and tangent vectors
+
+Locally, a surface $M\subset\mathbb{R}^3$ is described by a parametrization $\mathbf{X}:U\subset\mathbb{R}^2\to\mathbb{R}^3$, $(u^1,u^2)\mapsto \mathbf{X}(u^1,u^2)$. The numbers $u^1,u^2$ are **coordinates on the surface** (for a sphere: latitude and longitude); the superscript is an index, not a power. The two vectors
+
+$$
+\mathbf{X}_1=\frac{\partial \mathbf{X}}{\partial u^1},\qquad \mathbf{X}_2=\frac{\partial \mathbf{X}}{\partial u^2}\tag{6}
+$$
+
+are tangent to the surface and span the tangent plane at each point. Every tangent vector can be written as $\mathbf{v}=v^1\mathbf{X}_1+v^2\mathbf{X}_2$, where $(v^1,v^2)$ are its *coordinate components*.
+
+### 3.2 The metric: how coordinates are converted into lengths
+
+Coordinate components alone do not determine lengths. On a sphere, a step of $0.4$ rad in longitude covers a different physical distance at the equator than near a pole (Figure 2). The missing information is the **metric**, which gives the inner product of two tangent vectors $\mathbf{v},\mathbf{w}$ in terms of their coordinate components:
+
+$$
+\langle \mathbf{v},\mathbf{w}\rangle_{\mathbf{G}}=\sum_{i,j=1}^{2}g_{ij}\,v^i w^j,\qquad g_{ij}:=\mathbf{X}_i\cdot \mathbf{X}_j\tag{7}
+$$
+
+The subscript $\mathbf{G}$ indicates that the inner product is computed from the coordinate components with the metric; its value equals the ordinary dot product $\mathbf{v}\cdot\mathbf{w}$ of the two tangent vectors in $\mathbb{R}^3$. Here $i,j\in\{1,2\}$ index the **coordinate directions** $u^1,u^2$. The symbol $g_{ij}$ denotes the $(i,j)$ *entry* of the symmetric positive-definite $2\times2$ matrix $\mathbf{G}=(g_{ij})$, which we call the **metric**. Since the tangent vectors $\mathbf{X}_i$ change from point to point, so do the entries $g_{ij}$, that is, $\mathbf{G}=\mathbf{G}(u)$; for brevity, we omit the argument $u$ and simply write $\mathbf{G}$ and $g_{ij}$. In matrix form, $\mathbf{G}=\mathbf{J}^\top \mathbf{J}$, where $\mathbf{J}=[\mathbf{X}_1\;\mathbf{X}_2]\in\mathbb{R}^{3\times2}$ is the Jacobian of the parametrization. Two further objects derived from $\mathbf{G}$ are used below: the determinant $|\mathbf{G}|:=\det\mathbf{G}$, and the inverse matrix $\mathbf{G}^{-1}$, whose entries are written with *upper* indices,
+
+$$
+\mathbf{G}^{-1}=(g^{ij}),\qquad\text{i.e.}\quad \sum_{j}g^{ij}g_{jk}=\delta^i_k.\tag{8}
+$$
+
+Notice that differential geometry texts usually write the metric in lowercase, as $g$, and its determinant as $|g|$.
+
+<figure class="post-illustration" id="figure-2">
+  <div class="figure-placeholder" role="img" aria-label="Figure 2 placeholder">Figure 2 · SVG in progress</div>
+  <figcaption>Figure 2. Two patches of equal coordinate size $d\theta=d\varphi=0.4$ (left) have different physical sizes on the sphere (right). The vectors $\mathbf{X}_\theta$ and $\mathbf{X}_\varphi$ are the coordinate tangent vectors at the center of patch B; $\mathbf{X}_\varphi$ is shorter near the pole because $\lVert \mathbf{X}_\varphi\rVert=\sin\theta$.</figcaption>
+</figure>
+
+**How a matrix can describe geodesics.** The matrix $\mathbf{G}$ does not store geodesics explicitly; it is the rule for measuring lengths, and every length-related quantity, including geodesics, is derived from it:
+
+- the length of a tangent vector: $\lVert \mathbf{v}\rVert_{\mathbf{G}}^2=\langle\mathbf{v},\mathbf{v}\rangle_{\mathbf{G}}=\sum_{i,j}g_{ij}v^iv^j$;
+- the length of a curve $t\mapsto u(t)=\big(u^1(t),u^2(t)\big)$: $L=\int\sqrt{\sum_{i,j}g_{ij}(u(t))\,\dot u^i\dot u^j}\;dt$, where $\dot u^i=du^i/dt$ is the rate of change of the $i$-th coordinate along the curve, so that $\sum_i\dot u^i\mathbf{X}_i$ is the velocity vector and the integrand is its length;
+- the distance $d_M(x,y)$: the minimum of $L$ over all curves from $x$ to $y$; a **geodesic** is a curve that locally minimizes $L$, the analogue of a straight line on the surface;
+- the area element: $dA=\sqrt{|\mathbf{G}|}\,du^1du^2$, since $\sqrt{\det\mathbf{G}}$ is the area of the parallelogram spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$.
+
+> **Proof: the length of a curve**
+>
+> The curve $t\mapsto u(t)$ in coordinates traces the space curve $\boldsymbol{\gamma}(t)=\mathbf{X}\big(u(t)\big)\in\mathbb{R}^3$ on the surface. Its length is the ordinary arc length $L=\int\lVert\dot{\boldsymbol{\gamma}}(t)\rVert\,dt$, the limit of the lengths $\sum_k\lVert\boldsymbol{\gamma}(t_{k+1})-\boldsymbol{\gamma}(t_k)\rVert\approx\sum_k\lVert\dot{\boldsymbol{\gamma}}(t_k)\rVert\,\Delta t$ of inscribed polygons. By the chain rule, the velocity is
+>
+> $$
+\dot{\boldsymbol{\gamma}}(t)=\sum_i\frac{\partial\mathbf{X}}{\partial u^i}\,\frac{du^i}{dt}=\sum_i\dot u^i\,\mathbf{X}_i,
+$$
+>
+> so its squared length is
+>
+> $$
+\lVert\dot{\boldsymbol{\gamma}}\rVert^2=\Big(\sum_i\dot u^i\mathbf{X}_i\Big)\cdot\Big(\sum_j\dot u^j\mathbf{X}_j\Big)=\sum_{i,j}\dot u^i\dot u^j\,\mathbf{X}_i\cdot\mathbf{X}_j=\sum_{i,j}g_{ij}\,\dot u^i\dot u^j.
+$$
+>
+> Taking the square root and integrating over $t$ gives the formula for $L$. ∎
+
+The three-dimensional vectors $\mathbf{X}_i$, which change when the surface is moved or bent in space, enter only through the dot products $g_{ij}$, which is why the length of every curve, and hence every distance and geodesic, is determined by $\mathbf{G}$ alone.
+
+Since $\Delta_M$ is built from $\mathbf{G}$ alone, it is intrinsic as well: it does not change when the surface is bent without stretching (Section 4.2). For a triangle mesh, the intrinsic data are the edge lengths.
+
+**Example (unit sphere).** Take $\mathbf{X}(\theta,\varphi)=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)$ with $\theta\in(0,\pi)$. Then
+
+$$
+\mathbf{X}_\theta=(\cos\theta\cos\varphi,\ \cos\theta\sin\varphi,\ -\sin\theta),\qquad \mathbf{X}_\varphi=(-\sin\theta\sin\varphi,\ \sin\theta\cos\varphi,\ 0),\tag{9}
+$$
+
+and the inner products are $\mathbf{X}_\theta\!\cdot\!\mathbf{X}_\theta=\cos^2\theta+\sin^2\theta=1$, $\mathbf{X}_\varphi\!\cdot\!\mathbf{X}_\varphi=\sin^2\theta$, $\mathbf{X}_\theta\!\cdot\!\mathbf{X}_\varphi=0$. Hence
+
+$$
+\mathbf{G}=\begin{pmatrix}1&0\\0&\sin^2\theta\end{pmatrix},\qquad |\mathbf{G}|=\sin^2\theta,\qquad \mathbf{G}^{-1}=\begin{pmatrix}1&0\\0&1/\sin^2\theta\end{pmatrix}.\tag{10}
+$$
+
+A step $d\theta$ always moves a distance $d\theta$, whereas a step $d\varphi$ moves a distance $\sin\theta\,d\varphi$, because circles of latitude shrink toward the poles.
+
+### 3.3 The gradient: why the inverse metric appears
+
+In flat space the gradient is simply the vector of partial derivatives. On a surface this fails, because the partial derivatives $\partial_if:=\partial f/\partial u^i$ (the subscript names the variable of differentiation; likewise $\partial_\theta f=\partial f/\partial\theta$ and $\partial_tu=\partial u/\partial t$) measure the change of $f$ per unit *coordinate* step, and a unit coordinate step has different physical lengths at different places (Figure 2). The gradient must instead point in the direction of steepest ascent *measured in physical length*. Its coordinate expression is derived in four steps.
+
+**Step 1: the rate of change along a direction.** Suppose a point moves on the surface along a curve with coordinates $u(t)=(u^1(t),u^2(t))$. Its velocity is the tangent vector $\mathbf{v}=\sum_i\dot u^i\mathbf{X}_i$, i.e. $v^i=\dot u^i$. By the chain rule, the rate of change of $f$ along the curve is
+
+$$
+\frac{d}{dt}f\big(u(t)\big)=\sum_i\frac{\partial f}{\partial u^i}\,\frac{du^i}{dt}=\sum_i\partial_if\,\dot u^i=\sum_i\partial_if\,v^i=:df(\mathbf{v}).\tag{11}
+$$
+
+This depends only on the velocity $\mathbf{v}$ and not on the particular curve. The map $df$, the *differential* of $f$, takes a tangent vector $\mathbf{v}$ and returns the rate of change of $f$ in the direction $\mathbf{v}$. In matrix form, $df(\mathbf{v})=(\partial_1f,\,\partial_2f)\,(v^1,v^2)^\top$, the row vector of partial derivatives times the components of $\mathbf{v}$; in one dimension this is simply $f'(x)\,v$.
+
+**Step 2: definition.** “Direction of steepest ascent” describes the gradient but does not tell us how to compute it. Instead, we characterize it by a property that can be written as an equation: its inner product with any direction should give the rate of change of $f$ in that direction. The gradient $\nabla f$ is thus defined as the vector in the tangent plane at the point (Section 3.1) such that
+
+$$
+\langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=df(\mathbf{v})\qquad\text{for every tangent vector }\mathbf{v}.\tag{12}
+$$
+
+Requiring this for every $\mathbf{v}$ (in fact, the two basis vectors $\mathbf{X}_1,\mathbf{X}_2$ suffice) determines the vector uniquely, both its direction and its length; Steps 3 and 4 construct it explicitly. Note that $df(\mathbf{v})$ itself involves no metric, whereas the inner product on the left is measured with the metric, which is where $\mathbf{G}$ enters. The box below shows that the vector defined in this way indeed points in the direction of steepest ascent.
+
+<figure class="post-illustration" id="figure-3">
+  <div class="figure-placeholder" role="img" aria-label="Figure 3 placeholder">Figure 3 · SVG in progress</div>
+  <figcaption>Figure 3. A tangent vector $\mathbf{v}$ at a point $p$ lies in the tangent plane of the surface, spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$; here $\mathbf{v}$ is the velocity of a curve $u(t)$ on the surface through $p$. The normal $\mathbf{n}$ is not a tangent direction. The gradient $\nabla f$ is sought among the vectors of this plane.</figcaption>
+</figure>
+
+> **Proof: the gradient points in the direction of steepest ascent**
+>
+> By Step 1, $df(\mathbf{v})$ is the rate of change of $f$ when moving in the direction $\mathbf{v}$. To compare directions fairly, consider unit vectors, $\lVert\mathbf{v}\rVert_{\mathbf{G}}=1$, where lengths are measured with the metric. The direction of steepest ascent is then the unit vector $\mathbf{v}$ that maximizes $df(\mathbf{v})$, and the maximum value is the steepest slope. By the definition (12) and the Cauchy–Schwarz inequality,
+>
+> $$
+df(\mathbf{v})=\langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=\lVert\nabla f\rVert_{\mathbf{G}}\,\lVert\mathbf{v}\rVert_{\mathbf{G}}\cos\alpha=\lVert\nabla f\rVert_{\mathbf{G}}\cos\alpha\;\le\;\lVert\nabla f\rVert_{\mathbf{G}},
+$$
+>
+> where $\alpha$ is the angle between $\mathbf{v}$ and $\nabla f$, also measured with the metric. This argument does not assume anything about $\nabla f$ beyond (12), which holds for every $\mathbf{v}$; so the inequality is an upper bound on the slope in *every* direction. The bound is also attained, so it is the exact maximum rather than an overestimate: if $\nabla f\neq0$, the unit vector $\mathbf{v}^*=\nabla f/\lVert\nabla f\rVert_{\mathbf{G}}$ lies in the tangent plane, and for it (12) gives $df(\mathbf{v}^*)=\langle\nabla f,\nabla f\rangle_{\mathbf{G}}/\lVert\nabla f\rVert_{\mathbf{G}}=\lVert\nabla f\rVert_{\mathbf{G}}$. Equality holds exactly when $\cos\alpha=1$, so $\mathbf{v}^*$ is the only maximizing direction. Hence $\nabla f$ points in the direction of steepest ascent, and its length $\lVert\nabla f\rVert_{\mathbf{G}}$ is the steepest slope. (If $\nabla f=0$, then $df(\mathbf{v})=0$ for every $\mathbf{v}$: the point is flat to first order, as at a peak, a valley, or a saddle point; which of these it is depends on second derivatives, which the gradient does not see.) At the other extreme, for a direction $\mathbf{v}$ perpendicular to $\nabla f$ ($\alpha=90^\circ$), $df(\mathbf{v})=0$: moving along a level curve of $f$ does not change its value. ∎
+
+**Step 3: write both sides in components.** Let $\mathbf{w}=\big((\nabla f)^1,(\nabla f)^2\big)^\top$ be the unknown components of $\nabla f$ in the basis $\mathbf{X}_1,\mathbf{X}_2$, and let $\mathbf{s}=(\partial_1f,\partial_2f)^\top$ be the vector of partial derivatives. In this step and the next, $\mathbf{v}$ stands for the component vector $(v^1,v^2)^\top$. By the definition of the metric in Section 3.2, the left side of the defining identity is
+
+$$
+\langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=\sum_{i,j}g_{ij}\,w^j\,v^i=\mathbf{v}^\top \mathbf{G}\mathbf{w},\qquad\text{and the right side is}\qquad df(\mathbf{v})=\sum_i\partial_if\,v^i=\mathbf{v}^\top \mathbf{s}.\tag{13}
+$$
+
+The defining identity therefore reads $\mathbf{v}^\top \mathbf{G}\mathbf{w}=\mathbf{v}^\top \mathbf{s}$, that is, $\mathbf{v}^\top(\mathbf{G}\mathbf{w}-\mathbf{s})=0$.
+
+**Step 4: solve.** The identity $\mathbf{v}^\top(\mathbf{G}\mathbf{w}-\mathbf{s})=0$ holds for all $\mathbf{v}\in\mathbb{R}^2$, hence $\mathbf{G}\mathbf{w}=\mathbf{s}$. The matrix $\mathbf{G}$ is invertible because it is positive definite, so $\mathbf{w}=\mathbf{G}^{-1}\mathbf{s}$. With the entries $g^{ij}$ of $\mathbf{G}^{-1}$, this reads
+
+$$
+(\nabla f)^k=\sum_jg^{kj}\,\partial_jf,\qquad\text{i.e.}\qquad\nabla f=\sum_k\Big(\sum_jg^{kj}\,\partial_jf\Big)\mathbf{X}_k.\tag{14}
+$$
+
+The equation $\mathbf{G}\mathbf{w}=\mathbf{s}$, in components $\sum_jg_{ij}(\nabla f)^j=\partial_if$, is also the form used in the derivation in Section 3.4.
+
+**Check on the sphere.** With $\mathbf{G}^{-1}=\operatorname{diag}(1,1/\sin^2\theta)$ we obtain $\nabla f=\partial_\theta f\,\mathbf{X}_\theta+\frac{\partial_\varphi f}{\sin^2\theta}\,\mathbf{X}_\varphi$. The two parts are orthogonal. Their lengths are $|\partial_\theta f|$ (because $\lVert \mathbf{X}_\theta\rVert=1$) and $\frac{|\partial_\varphi f|}{\sin^2\theta}\cdot\sin\theta=\frac{|\partial_\varphi f|}{\sin\theta}$ (because $\lVert \mathbf{X}_\varphi\rVert=\sin\theta$). The second value is the correct physical rate of change along a circle of latitude: moving a physical distance $s$ along it changes $\varphi$ by $s/\sin\theta$, so $f$ changes at the rate $\partial_\varphi f/\sin\theta$ per unit length. The same computation in the plane with polar coordinates ($\mathbf{G}=\operatorname{diag}(1,r^2)$) gives the familiar $\nabla f=\partial_rf\,\hat{\mathbf{e}}_r+\frac1r\partial_\varphi f\,\hat{\mathbf{e}}_\varphi$.
+
+Having seen where the metric enters, from here on we drop the subscript: $\langle\cdot,\cdot\rangle$ and $\lVert\cdot\rVert$ denote $\langle\cdot,\cdot\rangle_{\mathbf{G}}$ and $\lVert\cdot\rVert_{\mathbf{G}}$.
+
+### 3.4 The divergence
+
+In the plane, the divergence of a vector field $\mathbf{V}=(V^1,V^2)$ is $\operatorname{div}\mathbf{V}=\partial_1V^1+\partial_2V^2$; it measures the net outflow of $\mathbf{V}$ per unit area. On a surface, a tangent vector field $\mathbf{V}=\sum_iV^i\mathbf{X}_i$ assigns a tangent vector to every point, and its divergence must account for the fact that the area of a coordinate cell, $\sqrt{|\mathbf{G}|}\,du^1du^2$, varies from point to point. For the purposes of this document, two facts about it suffice. Their derivation is given in the box below and can be skipped on a first reading.
+
+The first fact is the integration-by-parts identity, which holds for every smooth function $h$ that is zero near the boundary of the region considered (on a closed surface, for every smooth $h$); such functions are called *test functions*:
+
+$$
+\int_M(\operatorname{div}\mathbf{V})\,h\,dA=-\int_M\langle \mathbf{V},\nabla h\rangle\,dA.\tag{15}
+$$
+
+The second fact is the coordinate expression, which contains the area factor $\sqrt{|\mathbf{G}|}$:
+
+$$
+\operatorname{div}\mathbf{V}=\frac{1}{\sqrt{|\mathbf{G}|}}\sum_i\partial_i\!\big(\sqrt{|\mathbf{G}|}\,V^i\big).\tag{16}
+$$
+
+> **Derivation (optional): the idea**
+>
+> *Step 1 (the identity in the plane).* Integrate the product rule $\operatorname{div}(h\mathbf{V})=h\operatorname{div}\mathbf{V}+\langle\nabla h,\mathbf{V}\rangle$ over a region. By the divergence theorem, the integral of a divergence equals the flux through the boundary, which is zero because $h$ vanishes there. What remains is the identity (15).  
+> *Step 2 (turning it into a definition).* On a surface the planar formula for $\operatorname{div}$ is not available, but the right-hand side of (15) uses only the inner product, the gradient, and the area element, which are all defined on the surface. So we define $\operatorname{div}\mathbf{V}$ as the function that satisfies (15) for every test function $h$. This is the same strategy as for the gradient in (12): a quantity is defined by how it pairs with every probe.  
+> *Step 3 (the coordinate expression).* In coordinates, $dA=\sqrt{|\mathbf{G}|}\,du^1du^2$ and $\langle\mathbf{V},\nabla h\rangle=\sum_iV^i\partial_ih$. Integrating by parts in the coordinates moves the derivative from $h$ onto $\sqrt{|\mathbf{G}|}\,V^i$, and dividing by the area factor $\sqrt{|\mathbf{G}|}$ gives (16). ∎
+
+### 3.5 The Laplace–Beltrami operator
+
+The Laplace–Beltrami operator is the divergence of the gradient, so both facts of Section 3.4 can be applied with $\mathbf{V}=\nabla f$. Inserting the gradient components $(\nabla f)^i=\sum_jg^{ij}\partial_jf$ into the coordinate expression (16) gives
+
+$$
+\boxed{\;\Delta_Mf=\operatorname{div}(\nabla f)=\frac{1}{\sqrt{|\mathbf{G}|}}\sum_{i,j}\partial_i\!\Big(\sqrt{|\mathbf{G}|}\,g^{ij}\,\partial_jf\Big)\;}\tag{17}
+$$
+
+Inserting $\mathbf{V}=\nabla f$ into the identity (15) gives the **weak form**:
+
+$$
+\int_M h\,\Delta_Mf\,dA=-\int_M\langle\nabla h,\nabla f\rangle\,dA\qquad\text{for all test functions }h.\tag{18}
+$$
+
+The two forms play different roles. The coordinate formula is convenient for computing by hand on simple surfaces; for example, with the sphere metric of Section 3.2 it gives the familiar spherical Laplacian $\Delta_{S^2}f=\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta f)+\frac{1}{\sin^2\theta}\partial_\varphi^2f$. The weak form refers to no coordinates and involves only first derivatives; it is the form that Section 6 discretizes into the mesh matrices $\mathbf{W}$ and $\mathbf{M}$, on which HKTex is built. Two sanity checks of the coordinate formula:
+
+- **Flat plane, Cartesian coordinates.** $\mathbf{G}=\mathbf{I}$, so $|\mathbf{G}|=1$ and $\Delta=\partial_1^2+\partial_2^2$.
+- **Flat plane, polar coordinates.** $\mathbf{G}=\operatorname{diag}(1,r^2)$, so $\sqrt{|\mathbf{G}|}=r$ and $\Delta f=\frac1r\partial_r(r\,\partial_rf)+\frac1{r^2}\partial_\varphi^2f$, the familiar polar Laplacian. The same function $\Delta f$ is obtained in both coordinate systems, which illustrates coordinate independence.
+
+> **Sign convention**
+>
+> Math texts use $\Delta$ (negative semi-definite); graphics and geometry-processing papers often use $L=-\Delta$ (positive semi-definite). Here we keep $\Delta$ and call the positive matrix used on meshes $\mathbf{W}$ (the stiffness matrix). When consulting the literature, the placement of the sign (e.g., in $e^{-tL}$) should be checked first.
+
+## 4. Eigenfunctions: a Fourier basis on the surface
+
+### 4.1 Eigenfunctions and spectrum
+
+A function $\phi$ on the surface is an *eigenfunction* of $-\Delta_M$ with *eigenvalue* $\lambda$ if the operator only rescales it:
+
+$$
+-\Delta_M\,\phi_k=\lambda_k\,\phi_k,\qquad 0=\lambda_0\le\lambda_1\le\lambda_2\le\cdots\tag{19}
+$$
+
+This is the analogue of $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ for a matrix, and on a mesh it becomes exactly a matrix eigenproblem (Section 6.4). The list of all eigenvalues is called the *spectrum*, and the number of independent eigenfunctions that share an eigenvalue is its *multiplicity*.
+
+**Example: the circle.** On a circle of circumference $2\pi$ with coordinate $x$, the Laplacian is $d^2/dx^2$, and $-\frac{d^2}{dx^2}\cos kx=k^2\cos kx$ (likewise for $\sin kx$). The eigenfunctions are $\cos kx$ and $\sin kx$ with eigenvalues $\lambda=k^2$, and expanding a function in them is the Fourier series. The eigenfunctions of $\Delta_M$ generalize this Fourier basis to an arbitrary surface.
+
+**Example: the sphere.** On the unit sphere the eigenvalues are $\ell(\ell+1)$ for $\ell=0,1,2,\dots$, each with multiplicity $2\ell+1$; the eigenfunctions are the spherical harmonics, for example the coordinate functions $x,y,z$ for $\ell=1$ (Figure 4). On a sphere mesh with about 10,000 vertices, the computed eigenvalues are $0$, three values $\approx2.000$, five values $\approx5.998$, and seven values $\approx11.989$, in agreement with $\ell(\ell+1)=2,6,12$. Multiplicity has a practical consequence: when an eigenvalue is repeated, any rotation within its eigenspace gives an equally valid set of eigenfunctions, so a numerical solver returns an arbitrary one. This is why HKTex has to align eigenbases that are computed separately (Section 7.4).
+
+<figure class="post-illustration" id="figure-4">
+  <div class="figure-placeholder" role="img" aria-label="Figure 4 placeholder">Figure 4 · SVG in progress</div>
+  <figcaption>Figure 4. LBO eigenfunctions computed on the unit-sphere mesh (about 10k vertices), one for each of $\ell=1,2,3$; red and blue indicate opposite signs. The number of nodal lines grows with $\ell$.</figcaption>
+</figure>
+
+### 4.2 Properties used later
+
+**Orthogonality and expansion.** On a closed surface the weak form (18) is symmetric in $f$ and $h$: $\int_M h\,\Delta f\,dA=-\int_M\langle\nabla h,\nabla f\rangle\,dA=\int_M f\,\Delta h\,dA$. Hence, if $-\Delta\phi=\lambda\phi$ and $-\Delta\psi=\mu\psi$, then $\lambda\int\phi\psi\,dA=\int(-\Delta\phi)\psi\,dA=\int\phi(-\Delta\psi)\,dA=\mu\int\phi\psi\,dA$, so eigenfunctions with different eigenvalues are orthogonal, just as the eigenvectors of a symmetric matrix are. Choosing them orthonormal, $\int\phi_j\phi_k\,dA=\delta_{jk}$, any square-integrable function can be expanded as
+
+$$
+f=\sum_k c_k\,\phi_k,\qquad c_k=\langle f,\phi_k\rangle=\int_M f\,\phi_k\,dA.\tag{20}
+$$
+
+**Eigenvalue as frequency.** Taking $h=f$ in the weak form gives the Dirichlet energy $E(f)=\int_M\lVert\nabla f\rVert^2dA=-\int_M f\,\Delta f\,dA\ge0$, which measures how much $f$ varies. For a normalized eigenfunction, $E(\phi)=\lambda$. Small eigenvalues therefore belong to slowly varying (low-frequency) eigenfunctions and large eigenvalues to rapidly oscillating (high-frequency) ones, exactly as for $\sin kx$ with $\lambda=k^2$. On a mesh, $E(f)=\mathbf{f}^\top\mathbf{W}\mathbf{f}$ (Section 6.3).
+
+> **Use as a low-pass filter**
+>
+> Keeping only the first $K$ terms, $f_K=\sum_{k\lt K}c_k\phi_k$, gives a low-pass filter on the surface. Filtering the vertex positions $(x,y,z)$ smooths the mesh; filtering texture colors denoises them. The number $K$ controls the trade-off between compression and resolution.
+
+**Invariance.** Since $\Delta_M$ is built from $\mathbf{G}$ alone, it does not depend on the coordinates used to label the points, which is the basis for defining textures without a UV map. It is also unchanged by an *isometry*, a deformation that preserves all lengths within the surface, such as bending a sheet of paper without stretching it; hence the spectrum and the eigenfunctions are unchanged as well. For example, a human body in different poses, which are approximately isometric, has approximately the same spectrum.
+
+## 5. The heat kernel: a Gaussian on the surface
+
+### 5.1 Why heat decays each eigen-component by $e^{-\lambda_kt}$
+
+The heat equation $\partial_tu=\Delta u$ couples the values of $u$ at neighboring points, which makes it look difficult to solve. The eigenfunctions remove this coupling. Write the unknown solution as a combination of the eigenfunctions with time-dependent coefficients:
+
+$$
+u(x,t)=\sum_kc_k(t)\,\phi_k(x).\tag{21}
+$$
+
+Substituting this into $\partial_tu=\Delta u$ and using $\Delta\phi_k=-\lambda_k\phi_k$ gives
+
+$$
+\sum_k c_k'(t)\,\phi_k(x)=\sum_k c_k(t)\,\Delta\phi_k(x)=-\sum_k\lambda_k\,c_k(t)\,\phi_k(x).\tag{22}
+$$
+
+Since the $\phi_k$ are linearly independent, the coefficients of each $\phi_k$ must agree: $c_k'(t)=-\lambda_kc_k(t)$. This is an ordinary differential equation in a single variable, with the solution $c_k(t)=c_k(0)\,e^{-\lambda_kt}$. The initial coefficients follow from orthonormality, $c_k(0)=\langle u_0,\phi_k\rangle$. Therefore
+
+$$
+u(\cdot,t)=\sum_ke^{-\lambda_kt}\,\langle u_0,\phi_k\rangle\,\phi_k\;=:\;e^{t\Delta}u_0.\tag{23}
+$$
+
+The notation $e^{t\Delta}$ denotes the operator exponential, defined by this formula; in the discrete case it is the ordinary matrix exponential (Section 6.4). In words: **every frequency component decays independently, at a rate equal to its eigenvalue**. High frequencies (large $\lambda_k$) vanish quickly while low frequencies persist, so the signal becomes smoother with time. The $k=0$ component (the constant, with $\lambda_0=0$) never changes, so the average value is conserved.
+
+Figure 5 illustrates this on the circle, where the eigenfunctions are $\sin kx$ with $\lambda=k^2$. A square wave has the expansion $u_0=\frac4\pi\sum_{k\text{ odd}}\frac{\sin kx}{k}$, so the heat-flow solution is $u(x,t)=\frac4\pi\sum_{k\text{ odd}}e^{-k^2t}\frac{\sin kx}{k}$. The sharp corners of the square wave are carried by the high frequencies, which are damped first.
+
+<figure class="post-illustration" id="figure-5">
+  <div class="figure-placeholder" role="img" aria-label="Figure 5 placeholder">Figure 5 · SVG in progress</div>
+  <figcaption>Figure 5. Heat diffusion on a circle. Left: a square wave smoothed by heat flow. Right: the damping factor $e^{-\lambda t}$ with $\lambda=k^2$ for the same times; a larger $t$ suppresses more frequencies.</figcaption>
+</figure>
+
+### 5.2 The heat kernel
+
+If the initial temperature is a point heat source (a Dirac delta) at $y$, then $\langle\delta_y,\phi_k\rangle=\phi_k(y)$ and the solution is the **heat kernel**:
+
+$$
+h_t(x,y)=\sum_ke^{-\lambda_kt}\,\phi_k(x)\,\phi_k(y).\tag{24}
+$$
+
+Because the heat equation is linear, every initial condition is a superposition of point sources, so $u(x,t)=\int_Mh_t(x,y)\,u_0(y)\,dA(y)$: running the heat flow is the same as blurring $u_0$ with the kernel $h_t$. Two limits clarify the role of $t$. As $t\to0$, all factors $e^{-\lambda_kt}$ tend to 1 and $h_t$ concentrates into the delta at $y$. As $t\to\infty$, only the $k=0$ term survives; since $\phi_0=1/\sqrt{\mathrm{Area}(M)}$ is constant, $h_t\to1/\mathrm{Area}(M)$: heat is conserved and eventually spreads uniformly over a closed surface. For intermediate $t$ the kernel is a bump around $y$ that widens with $t$ (Figure 6); on a curved or bumpy surface, heat diffuses along the surface rather than through the surrounding space.
+
+<figure class="post-illustration" id="figure-6">
+  <div class="figure-placeholder" role="img" aria-label="Figure 6 placeholder">Figure 6 · SVG in progress</div>
+  <figcaption>Figure 6. Normalized heat kernel (center value set to 1) on a bumpy surface; heat spreads along the surface over time. The faint ring at small $t$ is ringing caused by truncating the expansion to 300 eigenfunctions, a real limitation of eigenbasis-based evaluation for small kernels.</figcaption>
+</figure>
+
+### 5.3 Relation to the Gaussian
+
+In the plane the same construction gives the Gaussian of Section 2. On a surface, for small $t$ the kernel still has a Gaussian shape, but in terms of the distance measured *along the surface*. This is made precise by Varadhan's formula:
+
+$$
+\lim_{t\to0}\,-4t\,\log h_t(x,y)=d_M(x,y)^2.\tag{25}
+$$
+
+To read this formula, note that taking the logarithm of the planar Gaussian and multiplying by $-4t$ leaves exactly $\lVert \mathbf{x}-\mathbf{y}\rVert^2$; Varadhan's formula states the same on a surface, with the geodesic distance $d_M$ in place of $\lVert \mathbf{x}-\mathbf{y}\rVert$. Equivalently, $h_t(x,y)\approx C\,e^{-d_M(x,y)^2/4t}$ for small $t$, up to a slowly varying prefactor $C$. This justifies the term *geodesic Gaussian* (Figure 7).
+
+<figure class="post-illustration" id="figure-7">
+  <div class="figure-placeholder" role="img" aria-label="Figure 7 placeholder">Figure 7 · SVG in progress</div>
+  <figcaption>Figure 7. Normalized heat kernel on the unit sphere plotted against geodesic distance from the source: Gaussian-like in distance, wider for larger $t$.</figcaption>
+</figure>
+
+### 5.4 Heat kernel versus Gaussian kernel
+
+The two coincide in the plane but not on a general surface. The heat kernel differs from a “Gaussian in geodesic distance” in the following ways.
+
+- **Curvature.** The exact small-time expansion is $h_t(x,y)\approx(4\pi t)^{-1}e^{-d^2/4t}\,(u_0+t\,u_1+\cdots)$, and the correction terms depend on the curvature. For example, $h_t(x,x)\approx\frac{1}{4\pi t}\big(1+\tfrac{K(x)}{3}t\big)$, where $K$ is the Gaussian curvature: on a sphere ($K>0$) the heat stays slightly more concentrated than in the plane, and on a saddle ($K\lt 0$) it spreads slightly more.
+- **Global effects.** On a closed surface the kernel tends to the constant $1/\mathrm{Area}$ as $t\to\infty$ (Section 5.2), whereas the planar Gaussian tends to zero, and if there are several shortest paths between two points (as on a torus), their contributions add.
+- **Distance.** A Gaussian in the ambient Euclidean distance, as used in 3D Gaussian Splatting, assigns weight to points that are close in space but far along the surface (across a thin fold or between two sheets). The heat kernel sees only the surface.
+- **Positive definiteness.** The heat kernel $h_t(x,y)$ is a positive-definite kernel on every surface, whereas the Gaussian of the geodesic distance, $\exp(-d_M^2/2\sigma^2)$, is not positive definite for all bandwidths on a curved surface; hence they cannot be used interchangeably in kernel methods.
+- **Numerics.** Truncating the eigen-expansion to $K$ terms produces ringing and small negative values (visible in Figure 6), which the exact kernel does not have.
+
+In practice, the approximation “heat kernel $\approx$ geodesic Gaussian” is accurate when $t$ is small compared with the squared radius of curvature and the squared size of the surface features.

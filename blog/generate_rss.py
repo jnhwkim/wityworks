@@ -170,7 +170,9 @@ def render_inline(text: str, base_url: str, post_url: str) -> str:
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     text = re.sub(r"\*\*([^*]+)\*\*|__([^_]+)__", lambda m: f"<strong>{m.group(1) or m.group(2)}</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)|(?<!_)_([^_]+)_(?!_)", lambda m: f"<em>{m.group(1) or m.group(2)}</em>", text)
-    for index, token in enumerate(tokens):
+    # Later tokens can contain earlier ones (e.g. a link whose label holds
+    # math), so restore newest-first.
+    for index, token in reversed(list(enumerate(tokens))):
         text = text.replace(html.escape(f"\x00RSS{index}\x00"), token)
     return text
 

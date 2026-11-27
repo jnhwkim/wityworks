@@ -365,6 +365,33 @@
     return { data: data, body: m[2] };
   }
 
+  // Markdown runs before KaTeX, so math must be set aside first: otherwise
+  // marked eats LaTeX escapes (\, \! \; \\ \{) and turns _..._ / *...* into
+  // emphasis. Each $$...$$ / $...$ span becomes an inert token that is put
+  // back (HTML-escaped, so KaTeX reads the original source) after parsing.
+  var MATH_TOKEN_RE = /KTXMATH(\d+)X/g;
+
+  function stashMath(markdown) {
+    var stash = [];
+    var text = markdown.replace(
+      /\\\$|\$\$[\s\S]+?\$\$|\$(?!\s)(?:\\.|[^$\\\n])+?\$/g,
+      function (m) {
+        if (m === "\\$") return m;
+        stash.push(m);
+        return "KTXMATH" + (stash.length - 1) + "X";
+      },
+    );
+    return { text: text, stash: stash };
+  }
+
+  function restoreMath(html, stash, escape) {
+    return html.replace(MATH_TOKEN_RE, function (m, i) {
+      var source = stash[Number(i)];
+      if (source === undefined) return m;
+      return escape ? escapeHtml(source) : source;
+    });
+  }
+
   function slugify(text) {
     return text
       .toLowerCase()
@@ -465,6 +492,8 @@
         meta.appendChild(rssLink);
         var body = document.createElement("div");
 
+        var math = stashMath(parsed.body);
+
         if (window.marked) {
           var isAfterHr = false;
 
@@ -472,7 +501,10 @@
             renderer: {
               heading(text, level) {
                 isAfterHr = false;
-                var plainText = text.replace(/<[^>]*>/g, "");
+                var plainText = restoreMath(text, math.stash, false).replace(
+                  /<[^>]*>/g,
+                  "",
+                );
                 var id = slugify(plainText);
                 return (
                   "<h" +
@@ -502,7 +534,7 @@
         }
 
         body.innerHTML = window.marked
-          ? marked.parse(parsed.body)
+          ? restoreMath(marked.parse(math.text), math.stash, true)
           : escapeHtml(parsed.body);
 
         resolvePostImagePaths(body);
