@@ -667,18 +667,6 @@
   /* Compact, near-square figures keep a small image footprint while their
      captions retain the regular post-illustration reading width. */
   .post-body .post-illustration--compact img { max-width: 300px; }
-  /* Stand-in box while a figure's final artwork is being drawn. */
-  .post-body .figure-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 16 / 9;
-    background: var(--ground-raised);
-    border: 1px dashed var(--line-soft);
-    color: var(--ink-faint);
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-  }
   .post-body .post-illustration figcaption {
     margin-top: 0.6rem;
     font-size: 0.85rem;

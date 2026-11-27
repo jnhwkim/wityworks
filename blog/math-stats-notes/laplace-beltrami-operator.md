@@ -45,7 +45,7 @@ $$
 The numerator is $h$ times the change of slope over a distance $h$, which is approximately $h^2f''(x)$. A straight line has the same slope on both sides and therefore lies exactly on the average of its neighbors. Thus $f''$ is negative at peaks and positive in valleys (Figure 1).
 
 <figure class="post-illustration" id="figure-1">
-  <div class="figure-placeholder" role="img" aria-label="Figure 1 placeholder">Figure 1 · SVG in progress</div>
+  <img src="/static/img/blog/lbo-fig01.svg" alt="A function f(x) with a marked peak and valley, and its second derivative below: negative at the peak, positive at the valley" loading="lazy">
   <figcaption>Figure 1. A function and its second derivative: negative at peaks, positive in valleys.</figcaption>
 </figure>
 
@@ -112,7 +112,7 @@ $$
 Notice that differential geometry texts usually write the metric in lowercase, as $g$, and its determinant as $|g|$.
 
 <figure class="post-illustration" id="figure-2">
-  <div class="figure-placeholder" role="img" aria-label="Figure 2 placeholder">Figure 2 · SVG in progress</div>
+  <img src="/static/img/blog/lbo-fig02.svg" alt="Two equal-size coordinate patches A and B in the (theta, phi) grid, mapped onto a sphere where patch B near the pole is much narrower" loading="lazy">
   <figcaption>Figure 2. Two patches of equal coordinate size $d\theta=d\varphi=0.4$ (left) have different physical sizes on the sphere (right). The vectors $\mathbf{X}_\theta$ and $\mathbf{X}_\varphi$ are the coordinate tangent vectors at the center of patch B; $\mathbf{X}_\varphi$ is shorter near the pole because $\lVert \mathbf{X}_\varphi\rVert=\sin\theta$.</figcaption>
 </figure>
 
@@ -178,7 +178,7 @@ $$
 Requiring this for every $\mathbf{v}$ (in fact, the two basis vectors $\mathbf{X}_1,\mathbf{X}_2$ suffice) determines the vector uniquely, both its direction and its length; Steps 3 and 4 construct it explicitly. Note that $df(\mathbf{v})$ itself involves no metric, whereas the inner product on the left is measured with the metric, which is where $\mathbf{G}$ enters. The box below shows that the vector defined in this way indeed points in the direction of steepest ascent.
 
 <figure class="post-illustration" id="figure-3">
-  <div class="figure-placeholder" role="img" aria-label="Figure 3 placeholder">Figure 3 · SVG in progress</div>
+  <img src="/static/img/blog/lbo-fig03.svg" alt="Tangent plane at a point p on a curved surface, spanned by X1 and X2, with a tangent vector v along a curve and the normal n pointing out of the plane" loading="lazy">
   <figcaption>Figure 3. A tangent vector $\mathbf{v}$ at a point $p$ lies in the tangent plane of the surface, spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$; here $\mathbf{v}$ is the velocity of a curve $u(t)$ on the surface through $p$. The normal $\mathbf{n}$ is not a tangent direction. The gradient $\nabla f$ is sought among the vectors of this plane.</figcaption>
 </figure>
 
@@ -274,7 +274,7 @@ This is the analogue of $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ for a matrix, a
 **Example: the sphere.** On the unit sphere the eigenvalues are $\ell(\ell+1)$ for $\ell=0,1,2,\dots$, each with multiplicity $2\ell+1$; the eigenfunctions are the spherical harmonics, for example the coordinate functions $x,y,z$ for $\ell=1$ (Figure 4). On a sphere mesh with about 10,000 vertices, the computed eigenvalues are $0$, three values $\approx2.000$, five values $\approx5.998$, and seven values $\approx11.989$, in agreement with $\ell(\ell+1)=2,6,12$. Multiplicity has a practical consequence: when an eigenvalue is repeated, any rotation within its eigenspace gives an equally valid set of eigenfunctions, so a numerical solver returns an arbitrary one. This is why HKTex has to align eigenbases that are computed separately (Section 7.4).
 
 <figure class="post-illustration" id="figure-4">
-  <div class="figure-placeholder" role="img" aria-label="Figure 4 placeholder">Figure 4 · SVG in progress</div>
+  <img src="/static/img/blog/lbo-fig04.svg" alt="Three spheres colored red and blue by LBO eigenfunctions for l = 1, 2, 3, with more sign changes as l grows" loading="lazy">
   <figcaption>Figure 4. LBO eigenfunctions computed on the unit-sphere mesh (about 10k vertices), one for each of $\ell=1,2,3$; red and blue indicate opposite signs. The number of nodal lines grows with $\ell$.</figcaption>
 </figure>
 
@@ -321,7 +321,7 @@ The notation $e^{t\Delta}$ denotes the operator exponential, defined by this for
 Figure 5 illustrates this on the circle, where the eigenfunctions are $\sin kx$ with $\lambda=k^2$. A square wave has the expansion $u_0=\frac4\pi\sum_{k\text{ odd}}\frac{\sin kx}{k}$, so the heat-flow solution is $u(x,t)=\frac4\pi\sum_{k\text{ odd}}e^{-k^2t}\frac{\sin kx}{k}$. The sharp corners of the square wave are carried by the high frequencies, which are damped first.
 
 <figure class="post-illustration" id="figure-5">
-  <div class="figure-placeholder" role="img" aria-label="Figure 5 placeholder">Figure 5 · SVG in progress</div>
+  <img src="/static/img/blog/lbo-fig05.svg" alt="Left: a square wave on a circle smoothing out under heat flow. Right: damping factor exp(-lambda t) against frequency for the same times" loading="lazy">
   <figcaption>Figure 5. Heat diffusion on a circle. Left: a square wave smoothed by heat flow. Right: the damping factor $e^{-\lambda t}$ with $\lambda=k^2$ for the same times; a larger $t$ suppresses more frequencies.</figcaption>
 </figure>
 
@@ -336,7 +336,7 @@ $$
 Because the heat equation is linear, every initial condition is a superposition of point sources, so $u(x,t)=\int_Mh_t(x,y)\,u_0(y)\,dA(y)$: running the heat flow is the same as blurring $u_0$ with the kernel $h_t$. Two limits clarify the role of $t$. As $t\to0$, all factors $e^{-\lambda_kt}$ tend to 1 and $h_t$ concentrates into the delta at $y$. As $t\to\infty$, only the $k=0$ term survives; since $\phi_0=1/\sqrt{\mathrm{Area}(M)}$ is constant, $h_t\to1/\mathrm{Area}(M)$: heat is conserved and eventually spreads uniformly over a closed surface. For intermediate $t$ the kernel is a bump around $y$ that widens with $t$ (Figure 6); on a curved or bumpy surface, heat diffuses along the surface rather than through the surrounding space.
 
 <figure class="post-illustration" id="figure-6">
-  <div class="figure-placeholder" role="img" aria-label="Figure 6 placeholder">Figure 6 · SVG in progress</div>
+  <img src="/static/img/blog/lbo-fig06.svg" alt="Normalized heat kernel spreading over a bumpy surface at increasing times" loading="lazy">
   <figcaption>Figure 6. Normalized heat kernel (center value set to 1) on a bumpy surface; heat spreads along the surface over time. The faint ring at small $t$ is ringing caused by truncating the expansion to 300 eigenfunctions, a real limitation of eigenbasis-based evaluation for small kernels.</figcaption>
 </figure>
 
@@ -351,7 +351,7 @@ $$
 To read this formula, note that taking the logarithm of the planar Gaussian and multiplying by $-4t$ leaves exactly $\lVert \mathbf{x}-\mathbf{y}\rVert^2$; Varadhan's formula states the same on a surface, with the geodesic distance $d_M$ in place of $\lVert \mathbf{x}-\mathbf{y}\rVert$. Equivalently, $h_t(x,y)\approx C\,e^{-d_M(x,y)^2/4t}$ for small $t$, up to a slowly varying prefactor $C$. This justifies the term *geodesic Gaussian* (Figure 7).
 
 <figure class="post-illustration" id="figure-7">
-  <div class="figure-placeholder" role="img" aria-label="Figure 7 placeholder">Figure 7 · SVG in progress</div>
+  <img src="/static/img/blog/lbo-fig07.svg" alt="Normalized heat kernel on the unit sphere against geodesic distance for t = 0.002, 0.01 and 0.05" loading="lazy">
   <figcaption>Figure 7. Normalized heat kernel on the unit sphere plotted against geodesic distance from the source: Gaussian-like in distance, wider for larger $t$.</figcaption>
 </figure>
 
