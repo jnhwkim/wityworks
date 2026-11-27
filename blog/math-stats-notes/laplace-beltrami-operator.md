@@ -93,17 +93,17 @@ $$
 \mathbf{X}_1=\frac{\partial \mathbf{X}}{\partial u^1},\qquad \mathbf{X}_2=\frac{\partial \mathbf{X}}{\partial u^2}\tag{6}
 $$
 
-are tangent to the surface and span the tangent plane at each point. Every tangent vector can be written as $\mathbf{v}=v^1\mathbf{X}_1+v^2\mathbf{X}_2$, where $(v^1,v^2)$ are its *coordinate components*.
+are tangent to the surface and span the tangent plane at each point. In general they are neither orthogonal nor of unit length. Every tangent vector can be written as $\mathbf{v}=v^1\mathbf{X}_1+v^2\mathbf{X}_2$, where $(v^1,v^2)$ are its *coordinate components*. We collect them in the column vector $[\mathbf{v}]:=(v^1,v^2)^\top\in\mathbb{R}^2$.
 
 ### 3.2 The metric: how coordinates are converted into lengths
 
 Coordinate components alone do not determine lengths. On a sphere, a step of $0.4$ rad in longitude covers a different physical distance at the equator than near a pole ([Figure 2](#figure-2)). The missing information is the **metric**, which gives the inner product of two tangent vectors $\mathbf{v},\mathbf{w}$ in terms of their coordinate components:
 
 $$
-\langle \mathbf{v},\mathbf{w}\rangle_{\mathbf{G}}=\sum_{i,j=1}^{2}g_{ij}\,v^i w^j,\qquad g_{ij}:=\mathbf{X}_i\cdot \mathbf{X}_j\tag{7}
+\langle \mathbf{v},\mathbf{w}\rangle_{\mathbf{G}}=\sum_{i,j=1}^{2}g_{ij}\,v^i w^j=[\mathbf{v}]^\top\mathbf{G}\,[\mathbf{w}],\qquad g_{ij}:=\mathbf{X}_i\cdot \mathbf{X}_j\tag{7}
 $$
 
-The subscript $\mathbf{G}$ indicates that the inner product is computed from the coordinate components with the metric; its value equals the ordinary dot product $\mathbf{v}\cdot\mathbf{w}$ of the two tangent vectors in $\mathbb{R}^3$. Here $i,j\in\{1,2\}$ index the **coordinate directions** $u^1,u^2$. The symbol $g_{ij}$ denotes the $(i,j)$ *entry* of the symmetric positive-definite $2\times2$ matrix $\mathbf{G}=(g_{ij})$, which we call the **metric**. Since the tangent vectors $\mathbf{X}_i$ change from point to point, so do the entries $g_{ij}$, that is, $\mathbf{G}=\mathbf{G}(u)$; for brevity, we omit the argument $u$ and simply write $\mathbf{G}$ and $g_{ij}$. In matrix form, $\mathbf{G}=\mathbf{J}^\top \mathbf{J}$, where $\mathbf{J}=[\mathbf{X}_1\;\mathbf{X}_2]\in\mathbb{R}^{3\times2}$ is the Jacobian of the parametrization. Two further objects derived from $\mathbf{G}$ are used below: the determinant $|\mathbf{G}|:=\det\mathbf{G}$, and the inverse matrix $\mathbf{G}^{-1}$, whose entries are written with *upper* indices,
+The subscript $\mathbf{G}$ indicates that the inner product is computed from the coordinate components with the metric; its value equals the ordinary dot product $\mathbf{v}\cdot\mathbf{w}$ of the two tangent vectors in $\mathbb{R}^3$. Here $i,j\in\{1,2\}$ index the **coordinate directions** $u^1,u^2$. The symbol $g_{ij}$ denotes the $(i,j)$ *entry* of the symmetric positive-definite $2\times2$ matrix $\mathbf{G}=(g_{ij})$, which we call the **metric**. Since the tangent vectors $\mathbf{X}_i$ change from point to point, so do the entries $g_{ij}$, that is, $\mathbf{G}=\mathbf{G}(u)$; for brevity, we omit the argument $u$ and simply write $\mathbf{G}$ and $g_{ij}$. In matrix form, $\mathbf{G}=\mathbf{J}^\top \mathbf{J}$, where $\mathbf{J}=[\mathbf{X}_1\;\mathbf{X}_2]\in\mathbb{R}^{3\times2}$ is the Jacobian of the parametrization. Since $\mathbf{v}=\mathbf{J}[\mathbf{v}]$, this gives $[\mathbf{v}]^\top\mathbf{G}\,[\mathbf{w}]=(\mathbf{J}[\mathbf{v}])^\top(\mathbf{J}[\mathbf{w}])=\mathbf{v}\cdot\mathbf{w}$. Two further objects derived from $\mathbf{G}$ are used below: the determinant $|\mathbf{G}|:=\det\mathbf{G}$, and the inverse matrix $\mathbf{G}^{-1}$, whose entries are written with *upper* indices,
 
 $$
 \mathbf{G}^{-1}=(g^{ij}),\qquad\text{i.e.}\quad \sum_{j}g^{ij}g_{jk}=\delta^i_k.\tag{8}
