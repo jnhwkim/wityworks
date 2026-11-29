@@ -120,7 +120,7 @@ Differential geometry texts usually write the metric in lowercase, as $g$, and i
 **How a matrix can describe geodesics.** The matrix $\mathbf{G}$ does not store geodesics explicitly; it is the rule for measuring lengths, and every length-related quantity, including geodesics, is derived from it:
 
 - the length of a tangent vector: $\lVert \mathbf{v}\rVert_{\mathbf{G}}^2=\langle\mathbf{v},\mathbf{v}\rangle_{\mathbf{G}}=[\mathbf{v}]^\top\mathbf{G}\,[\mathbf{v}]$;
-- the length of a curve $t\mapsto u(t)=\big(u^1(t),u^2(t)\big)$: $L=\int\sqrt{\dot u^\top\mathbf{G}(u(t))\,\dot u}\;dt$, where $\dot u=du/dt=(\dot u^1,\dot u^2)^\top$ is the rate of change of the coordinates along the curve, so that $\mathbf{J}\dot u$ is the velocity vector and the integrand is its length;
+- the length of a curve $t\mapsto u(t)=\big(u^1(t),u^2(t)\big)$: $L=\int\sqrt{\dot u^\top\mathbf{G}(u(t))\,\dot u}\;dt$, where $\dot u=du/dt=(\dot u^1,\dot u^2)^\top$ is the rate of change of the coordinates along the curve, so that $\mathbf{J}\dot u$ is the velocity vector and the integrand is its length (proved in the box below this list);
 - the distance $d_M(x,y)$: the minimum of $L$ over all curves from $x$ to $y$; a **geodesic** is a curve that locally minimizes $L$, the analogue of a straight line on the surface;
 - the area element: $dA=\sqrt{|\mathbf{G}|}\,du^1du^2$, since $\sqrt{|\mathbf{G}|}$ is the area of the parallelogram spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$.
 
@@ -162,7 +162,7 @@ A step $d\theta$ always moves a distance $d\theta$, whereas a step $d\varphi$ mo
 
 In flat space the gradient is simply the vector of partial derivatives. On a surface this fails, because the partial derivatives $\partial_if:=\partial f/\partial u^i$ (the subscript names the variable of differentiation; likewise $\partial_\theta f=\partial f/\partial\theta$ and $\partial_tu=\partial u/\partial t$) measure the change of $f$ per unit *coordinate* step, and a unit coordinate step has different physical lengths at different places ([Figure 2](#figure-2)). The gradient must instead point in the direction of steepest ascent *measured in physical length*. Its coordinate expression is derived in four steps.
 
-**Step 1: the rate of change along a direction.** Suppose a point moves on the surface along a curve with coordinates $u(t)=(u^1(t),u^2(t))$. Its velocity is the tangent vector $\mathbf{v}=\mathbf{J}\dot u$, i.e. $[\mathbf{v}]=\dot u$. Let $\mathbf{s}:=(\partial_1f,\partial_2f)^\top$ be the column vector of partial derivatives. By the chain rule, the rate of change of $f$ along the curve is
+**Step 1: the rate of change along a direction.** Suppose a point moves on the surface along a curve with coordinates $u(t)=(u^1(t),u^2(t))$. Its velocity is the tangent vector $\mathbf{v}=\dot u^1\mathbf{X}_1+\dot u^2\mathbf{X}_2=\mathbf{J}\dot u$ ([Figure 3](#figure-3)). Comparing with $\mathbf{v}=\mathbf{J}[\mathbf{v}]$ ([Section 3.2](#32-the-metric-how-coordinates-are-converted-into-lengths)), its coordinate components are $[\mathbf{v}]=\dot u$. Let $\mathbf{s}:=(\partial_1f,\partial_2f)^\top$ be the column vector of partial derivatives. By the chain rule, the rate of change of $f$ along the curve is
 
 $$
 \frac{d}{dt}f\big(u(t)\big)=\sum_i\frac{\partial f}{\partial u^i}\,\frac{du^i}{dt}=\mathbf{s}^\top\dot u=\mathbf{s}^\top[\mathbf{v}]=:df(\mathbf{v}).\tag{11}
@@ -170,18 +170,20 @@ $$
 
 This depends only on the velocity $\mathbf{v}$ and not on the particular curve. The map $df$, the *differential* of $f$, takes a tangent vector $\mathbf{v}$ and returns the rate of change of $f$ in the direction $\mathbf{v}$. In matrix form, $df(\mathbf{v})=\mathbf{s}^\top[\mathbf{v}]$ is the row vector of partial derivatives times the components of $\mathbf{v}$; in one dimension this is simply $f'(x)\,v$.
 
-**Step 2: definition.** “Direction of steepest ascent” describes the gradient but does not tell us how to compute it. Instead, we characterize it by a property that can be written as an equation: its inner product with any direction should give the rate of change of $f$ in that direction. The gradient $\nabla f$ is thus defined as the vector in the tangent plane at the point ([Section 3.1](#31-coordinates-and-tangent-vectors)) such that
+<figure class="post-illustration" id="figure-3">
+  <img src="/static/img/blog/lbo-fig03.svg" alt="Tangent plane at a point p on a curved surface, spanned by X1 and X2, with a tangent vector v along a curve and the normal n pointing out of the plane" loading="lazy">
+  <figcaption>Figure 3. A tangent vector $\mathbf{v}$ at a point $p$ lies in the tangent plane of the surface, spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$; here $\mathbf{v}$ is the velocity of a curve $u(t)$ on the surface through $p$. The normal $\mathbf{n}$ is not a tangent direction. The gradient $\nabla f$ is sought among the vectors of this plane.</figcaption>
+</figure>
+
+**Step 2: definition.** “Direction of steepest ascent” describes the gradient but does not tell us how to compute it. Instead, we characterize it by a property that can be written as an equation: its inner product with any direction should give the rate of change of $f$ in that direction. The gradient $\nabla f$ is thus defined as the vector in the tangent plane at the point ([Section 3.1](#31-coordinates-and-tangent-vectors), [Figure 3](#figure-3)) such that
 
 $$
 \langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=df(\mathbf{v})\qquad\text{for every tangent vector }\mathbf{v}.\tag{12}
 $$
 
-Requiring this for every $\mathbf{v}$ (in fact, the two basis vectors $\mathbf{X}_1,\mathbf{X}_2$ suffice) determines the vector uniquely, both its direction and its length; Steps 3 and 4 construct it explicitly. Note that $df(\mathbf{v})$ itself involves no metric, whereas the inner product on the left is measured with the metric, which is where $\mathbf{G}$ enters. The box below shows that the vector defined in this way indeed points in the direction of steepest ascent.
+The two sides of (12) compute the same number, the rate of change of $f$ along $\mathbf{v}$, in two different ways. The right side is the chain rule of Step 1: it uses only the coordinates and involves no metric. The left side is a geometric inner product, namely the ordinary dot product in $\mathbb{R}^3$ of the tangent vectors $\nabla f$ and $\mathbf{v}$, computed from their coordinate components with the $2\times2$ matrix $\mathbf{G}$ ([Section 3.2](#32-the-metric-how-coordinates-are-converted-into-lengths)). This is where the metric enters.
 
-<figure class="post-illustration" id="figure-3">
-  <img src="/static/img/blog/lbo-fig03.svg" alt="Tangent plane at a point p on a curved surface, spanned by X1 and X2, with a tangent vector v along a curve and the normal n pointing out of the plane" loading="lazy">
-  <figcaption>Figure 3. A tangent vector $\mathbf{v}$ at a point $p$ lies in the tangent plane of the surface, spanned by $\mathbf{X}_1$ and $\mathbf{X}_2$; here $\mathbf{v}$ is the velocity of a curve $u(t)$ on the surface through $p$. The normal $\mathbf{n}$ is not a tangent direction. The gradient $\nabla f$ is sought among the vectors of this plane.</figcaption>
-</figure>
+Here $\mathbf{v}$ is an arbitrary test direction, not the gradient itself; requiring (12) for every $\mathbf{v}$ determines $\nabla f$ uniquely, both its direction and its length. Since both sides are linear in $\mathbf{v}$, it suffices to require (12) for the two basis vectors $\mathbf{X}_1,\mathbf{X}_2$, which gives two equations for the two unknown components of $\nabla f$; Steps 3 and 4 solve them explicitly. The box below shows that $\nabla f$, defined in this way, indeed points in the direction of steepest ascent.
 
 > **Proof: the gradient points in the direction of steepest ascent**
 >
@@ -193,10 +195,10 @@ $$
 >
 > where $\alpha$ is the angle between $\mathbf{v}$ and $\nabla f$, also measured with the metric. This argument does not assume anything about $\nabla f$ beyond (12), which holds for every $\mathbf{v}$; so the inequality is an upper bound on the slope in *every* direction. The bound is also attained, so it is the exact maximum rather than an overestimate: if $\nabla f\neq0$, the unit vector $\mathbf{v}^*=\nabla f/\lVert\nabla f\rVert_{\mathbf{G}}$ lies in the tangent plane, and for it (12) gives $df(\mathbf{v}^*)=\langle\nabla f,\nabla f\rangle_{\mathbf{G}}/\lVert\nabla f\rVert_{\mathbf{G}}=\lVert\nabla f\rVert_{\mathbf{G}}$. Equality holds exactly when $\cos\alpha=1$, so $\mathbf{v}^*$ is the only maximizing direction. Hence $\nabla f$ points in the direction of steepest ascent, and its length $\lVert\nabla f\rVert_{\mathbf{G}}$ is the steepest slope. (If $\nabla f=0$, then $df(\mathbf{v})=0$ for every $\mathbf{v}$: the point is flat to first order, as at a peak, a valley, or a saddle point; which of these it is depends on second derivatives, which the gradient does not see.) At the other extreme, for a direction $\mathbf{v}$ perpendicular to $\nabla f$ ($\alpha=90^\circ$), $df(\mathbf{v})=0$: moving along a level curve of $f$ does not change its value. ∎
 
-**Step 3: write both sides in components.** Let $[\nabla f]=\big((\nabla f)^1,(\nabla f)^2\big)^\top$ be the unknown components of $\nabla f$ in the basis $\mathbf{X}_1,\mathbf{X}_2$, and let $\mathbf{s}$ be the vector of partial derivatives from Step 1. By the definition of the metric in [Section 3.2](#32-the-metric-how-coordinates-are-converted-into-lengths), the left side of the defining identity is
+**Step 3: write both sides in components.** Let $[\nabla f]=\big((\nabla f)^1,(\nabla f)^2\big)^\top$ be the unknown components of $\nabla f$ in the basis $\mathbf{X}_1,\mathbf{X}_2$, and let $\mathbf{s}$ be the vector of partial derivatives from Step 1. By the definition of the metric in [Section 3.2](#32-the-metric-how-coordinates-are-converted-into-lengths) and by (11), the left and right sides of the defining identity are
 
 $$
-\langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}=\sum_{i,j}g_{ij}\,(\nabla f)^i\,v^j=[\nabla f]^\top\mathbf{G}\,[\mathbf{v}],\qquad\text{and the right side is}\qquad df(\mathbf{v})=\sum_i\partial_if\,v^i=\mathbf{s}^\top[\mathbf{v}].\tag{13}
+\begin{aligned}\langle\nabla f,\mathbf{v}\rangle_{\mathbf{G}}&=\sum_{i,j}g_{ij}\,(\nabla f)^i\,v^j=[\nabla f]^\top\mathbf{G}\,[\mathbf{v}],\\[4pt]df(\mathbf{v})&=\sum_i\partial_if\,v^i=\mathbf{s}^\top[\mathbf{v}].\end{aligned}\tag{13}
 $$
 
 The defining identity therefore reads $[\nabla f]^\top\mathbf{G}\,[\mathbf{v}]=\mathbf{s}^\top[\mathbf{v}]$. Since $\mathbf{G}$ is symmetric, $[\nabla f]^\top\mathbf{G}=(\mathbf{G}[\nabla f])^\top$, so this is $(\mathbf{G}[\nabla f]-\mathbf{s})^\top[\mathbf{v}]=0$.
@@ -207,7 +209,7 @@ $$
 (\nabla f)^k=\sum_jg^{kj}\,\partial_jf,\qquad\textit{i.e.}\qquad\nabla f=\sum_k\Big(\sum_jg^{kj}\,\partial_jf\Big)\mathbf{X}_k.\tag{14}
 $$
 
-The equation $\mathbf{G}[\nabla f]=\mathbf{s}$, in components $\sum_jg_{ij}(\nabla f)^j=\partial_if$, is also the form used in the derivation in [Section 3.4](#34-the-divergence).
+In matrix form, $[\nabla f]=\mathbf{G}^{-1}\mathbf{s}\in\mathbb{R}^2$ are the coordinate components, and $\nabla f=\mathbf{J}[\nabla f]=\mathbf{J}\mathbf{G}^{-1}\mathbf{s}\in\mathbb{R}^3$ is the tangent vector itself. The vector of partial derivatives $\mathbf{s}$ is thus not the component vector of the gradient: it is the gradient of $f$ regarded as a function on the flat coordinate plane, and the two agree only when $\mathbf{G}=\mathbf{I}$. The inverse metric $\mathbf{G}^{-1}$ converts one into the other. The equivalent form $\mathbf{G}[\nabla f]=\mathbf{s}$, in components $\sum_jg_{ij}(\nabla f)^j=\partial_if$, is the one used in the derivation in [Section 3.4](#34-the-divergence).
 
 **Check on the sphere.** With $\mathbf{G}^{-1}=\operatorname{diag}(1,1/\sin^2\theta)$ we obtain $\nabla f=\partial_\theta f\,\mathbf{X}_\theta+\frac{\partial_\varphi f}{\sin^2\theta}\,\mathbf{X}_\varphi$. The two parts are orthogonal. Their lengths are $|\partial_\theta f|$ (because $\lVert \mathbf{X}_\theta\rVert=1$) and $\frac{|\partial_\varphi f|}{\sin^2\theta}\cdot\sin\theta=\frac{|\partial_\varphi f|}{\sin\theta}$ (because $\lVert \mathbf{X}_\varphi\rVert=\sin\theta$). The second value is the correct physical rate of change along a circle of latitude: moving a physical distance $s$ along it changes $\varphi$ by $s/\sin\theta$, so $f$ changes at the rate $\partial_\varphi f/\sin\theta$ per unit length. The same computation in the plane with polar coordinates ($\mathbf{G}=\operatorname{diag}(1,r^2)$) gives the familiar $\nabla f=\partial_rf\,\hat{\mathbf{e}}_r+\frac1r\partial_\varphi f\,\hat{\mathbf{e}}_\varphi$.
 
