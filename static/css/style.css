@@ -641,6 +641,8 @@
     padding-left: 1.25em;
     text-indent: -1.25em;
   }
+  /* i.e., e.g., cf., ref. — wrapped site-wide by static/js/latin-abbr.js */
+  em.latin-abbr { font-style: italic; }
   .post-body em.footnote { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--ink-faint); font-style: italic; }
   .post-body .katex { font-size: 1.08em; }
   .post-body .katex-display { overflow-x: auto; overflow-y: hidden; }

@@ -670,6 +670,8 @@
         content.appendChild(actions);
 
         renderMath(body);
+        // After KaTeX: typeset math sits inside .katex, which the pass skips.
+        if (window.italicizeLatinAbbr) window.italicizeLatinAbbr(content);
         scrollToHash();
       })
       .catch(function () {

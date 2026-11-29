@@ -79,6 +79,21 @@ class RssGenerationTests(unittest.TestCase):
         self.assertIn('href="https://example.test/blog/other"', rendered)
         self.assertNotIn("script", rendered)
 
+    def test_latin_abbreviations_are_italicized_outside_code_and_math(self):
+        rendered = generate_rss.markdown_to_html(
+            "The gradient, i.e. the slope (e.g., uphill; cf. Figure 2, ref. [3]). "
+            "Already *i.e.* marked, `e.g. code`, $\\text{i.e.}$ math, pref. and cf.example.com stay.",
+            "https://example.test",
+            "https://example.test/blog/notes/example/",
+        )
+        self.assertIn("gradient, <em>i.e.</em> the slope", rendered)
+        self.assertIn("(<em>e.g.</em>, uphill; <em>cf.</em> Figure 2, <em>ref.</em> [3])", rendered)
+        self.assertIn("Already <em>i.e.</em> marked", rendered)
+        self.assertNotIn("<em><em>", rendered)
+        self.assertIn("<code>e.g. code</code>", rendered)
+        self.assertIn("$\\text{i.e.}$", rendered)
+        self.assertIn("pref. and cf.example.com stay", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

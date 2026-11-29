@@ -142,6 +142,23 @@ def sanitize_html(fragment: str, base_url: str, post_url: str) -> str:
     return parser.output()
 
 
+# Site-wide typographic rule: i.e., e.g., cf. and ref. are always italic.
+# The site applies it at render time in static/js/latin-abbr.js; this is the
+# same rule for the feed — keep the two abbreviation lists in sync.
+LATIN_ABBR_RE = re.compile(r"(?<![\w.])((?:i\.e|e\.g|cf|ref)\.)(?!\w)", re.IGNORECASE)
+# Spans the rule must leave alone: already-italic or code elements, other
+# tags, and stashed tokens (math, links, images, embedded HTML).
+LATIN_ABBR_SKIP_RE = re.compile(r"(<em>.*?</em>|<code>.*?</code>|<[^>]+>|\x00RSS\d+\x00)", re.DOTALL)
+
+
+def italicize_latin_abbr(rendered: str) -> str:
+    """Wrap Latin abbreviations in <em> within already-rendered inline HTML."""
+    parts = LATIN_ABBR_SKIP_RE.split(rendered)
+    for index in range(0, len(parts), 2):
+        parts[index] = LATIN_ABBR_RE.sub(r"<em>\1</em>", parts[index])
+    return "".join(parts)
+
+
 def render_inline(text: str, base_url: str, post_url: str) -> str:
     """Render inline Markdown while preserving sanitized embedded HTML."""
     tokens: list[str] = []
@@ -170,6 +187,7 @@ def render_inline(text: str, base_url: str, post_url: str) -> str:
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     text = re.sub(r"\*\*([^*]+)\*\*|__([^_]+)__", lambda m: f"<strong>{m.group(1) or m.group(2)}</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)|(?<!_)_([^_]+)_(?!_)", lambda m: f"<em>{m.group(1) or m.group(2)}</em>", text)
+    text = italicize_latin_abbr(text)
     # Later tokens can contain earlier ones (e.g. a link whose label holds
     # math), so restore newest-first.
     for index, token in reversed(list(enumerate(tokens))):

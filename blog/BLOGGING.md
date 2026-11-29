@@ -12,6 +12,18 @@ When writing math blocks or inline math for this site:
 * **Root Cause:** The renderer passes certain LaTeX spacing commands through as literal characters rather than interpreting them properly.
 * **Best Practice:** Stick to standard plain spaces inside math expressions to avoid rendering issues.
 
+### Latin abbreviations are italicized automatically
+
+The abbreviations **i.e.**, **e.g.**, **cf.** and **ref.** are always set in
+italics, site-wide. Write them plainly (`i.e.`, not `*i.e.*`): the site wraps
+them at render time (`static/js/latin-abbr.js`) and the RSS feed does the same
+(`LATIN_ABBR_RE` in `blog/generate_rss.py`). Text inside code, existing
+emphasis, and math is left alone.
+
+* **Inside math**, the automatic rule does not apply, and `\text{...}` renders
+  upright. Use `\textit{i.e.}` there.
+* To add an abbreviation, add it to both lists (the JS and the Python one).
+
 ---
 
 ## 2. Step-by-Step Article Publishing Walkthrough

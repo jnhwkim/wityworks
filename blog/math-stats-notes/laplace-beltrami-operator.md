@@ -204,7 +204,7 @@ The defining identity therefore reads $[\nabla f]^\top\mathbf{G}\,[\mathbf{v}]=\
 **Step 4: solve.** The identity $(\mathbf{G}[\nabla f]-\mathbf{s})^\top[\mathbf{v}]=0$ holds for all $[\mathbf{v}]\in\mathbb{R}^2$, hence $\mathbf{G}[\nabla f]=\mathbf{s}$. The matrix $\mathbf{G}$ is invertible because it is positive definite, so $[\nabla f]=\mathbf{G}^{-1}\mathbf{s}$. With the entries $g^{ij}$ of $\mathbf{G}^{-1}$, this reads
 
 $$
-(\nabla f)^k=\sum_jg^{kj}\,\partial_jf,\qquad\text{i.e.}\qquad\nabla f=\sum_k\Big(\sum_jg^{kj}\,\partial_jf\Big)\mathbf{X}_k.\tag{14}
+(\nabla f)^k=\sum_jg^{kj}\,\partial_jf,\qquad\textit{i.e.}\qquad\nabla f=\sum_k\Big(\sum_jg^{kj}\,\partial_jf\Big)\mathbf{X}_k.\tag{14}
 $$
 
 The equation $\mathbf{G}[\nabla f]=\mathbf{s}$, in components $\sum_jg_{ij}(\nabla f)^j=\partial_if$, is also the form used in the derivation in [Section 3.4](#34-the-divergence).
