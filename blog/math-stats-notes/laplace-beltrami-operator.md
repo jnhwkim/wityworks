@@ -8,7 +8,7 @@ summary: The Laplace–Beltrami operator measures how much a function on a surfa
 visibility: public
 ---
 
-This document introduces the Laplace–Beltrami operator (LBO) on curved surfaces, covering its geometric intuition, its definition, its discretization on triangle meshes, its anisotropic extension, and representative applications. The LBO is the core mechanism of [*Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat*](https://arxiv.org/abs/2609.07557) (HKTex) <a id="ref-foti2026-intro" href="#ref-foti2026">[Foti et al., 2026]</a>, the Best Paper at ECCV 2026, and this document provides the background needed to understand that work.
+This document introduces the Laplace–Beltrami operator (LBO) on curved surfaces, covering its geometric intuition, its definition, its discretization on triangle meshes, its anisotropic extension, and representative applications. The LBO is the core mechanism of [*Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat*](https://arxiv.org/abs/2609.07557) (HKTex) <a id="ref-foti2026-intro" href="#ref-foti2026">[Foti et al., 2026]</a>, the Best Paper at ECCV 2026, and this article provides the background needed to understand that work.
 
 > **Summary**
 >
@@ -217,7 +217,7 @@ Having seen where the metric enters, from here on we drop the subscript: $\langl
 
 ### 3.4 The divergence
 
-In the plane, the divergence of a vector field $\mathbf{V}=(V^1,V^2)$ is $\operatorname{div}\mathbf{V}=\partial_1V^1+\partial_2V^2$; it measures the net outflow of $\mathbf{V}$ per unit area. On a surface, a tangent vector field $\mathbf{V}=\sum_iV^i\mathbf{X}_i$ assigns a tangent vector to every point, and its divergence must account for the fact that the area of a coordinate cell, $\sqrt{|\mathbf{G}|}\,du^1du^2$, varies from point to point. For the purposes of this document, two facts about it suffice. Their derivation is given in the box below and can be skipped on a first reading.
+In the plane, the divergence of a vector field $\mathbf{V}=(V^1,V^2)$ is $\operatorname{div}\mathbf{V}=\partial_1V^1+\partial_2V^2$; it measures the net outflow of $\mathbf{V}$ per unit area. On a surface, a tangent vector field $\mathbf{V}=\sum_iV^i\mathbf{X}_i$ assigns a tangent vector to every point, and its divergence must account for the fact that the area of a coordinate cell, $\sqrt{|\mathbf{G}|}\,du^1du^2$, varies from point to point. For the purposes of this article, two facts about it suffice. Their derivation is given in the box below and can be skipped on a first reading.
 
 The first fact is the integration-by-parts identity, which holds for every smooth function $h$ that is zero near the boundary of the region considered (on a closed surface, for every smooth $h$); such functions are called *test functions*:
 
@@ -233,7 +233,7 @@ $$
 
 > **Derivation (optional): the idea**
 >
-> *Step 1 (the identity in the plane).* Integrate the product rule $\operatorname{div}(h\mathbf{V})=h\operatorname{div}\mathbf{V}+\langle\nabla h,\mathbf{V}\rangle$ over a region. By the divergence theorem, the integral of a divergence equals the flux through the boundary, which is zero because $h$ vanishes there. What remains is the identity (15).  
+> *Step 1 (the identity in the plane).* Integrate the product rule $\operatorname{div}(h\mathbf{V})=h\operatorname{div}\mathbf{V}+\langle\nabla h,\mathbf{V}\rangle$ (in components, $\sum_i\partial_i(hV^i)=h\sum_i\partial_iV^i+\sum_i(\partial_ih)V^i$) over a region. By the divergence theorem, the integral of a divergence equals the flux through the boundary, which is zero because $h$ vanishes there. What remains is the identity (15).  
 > *Step 2 (turning it into a definition).* On a surface the planar formula for $\operatorname{div}$ is not available, but the right-hand side of (15) uses only the inner product, the gradient, and the area element, which are all defined on the surface. So we define $\operatorname{div}\mathbf{V}$ as the function that satisfies (15) for every test function $h$. This is the same strategy as for the gradient in (12): a quantity is defined by how it pairs with every probe.  
 > *Step 3 (the coordinate expression).* In coordinates, $dA=\sqrt{|\mathbf{G}|}\,du^1du^2$ and $\langle\mathbf{V},\nabla h\rangle=\sum_iV^i\partial_ih$. Integrating by parts in the coordinates moves the derivative from $h$ onto $\sqrt{|\mathbf{G}|}\,V^i$, and dividing by the area factor $\sqrt{|\mathbf{G}|}$ gives (16). ∎
 
@@ -258,7 +258,7 @@ The two forms play different roles. The coordinate formula is convenient for com
 
 > **Sign convention**
 >
-> Math texts use $\Delta$ (negative semi-definite); graphics and geometry-processing papers often use $L=-\Delta$ (positive semi-definite). Here we keep $\Delta$ and call the positive matrix used on meshes $\mathbf{W}$ (the stiffness matrix). When consulting the literature, the placement of the sign (e.g., in $e^{-tL}$) should be checked first.
+> Taking $h=f$ in the weak form (18) gives $\int_Mf\,\Delta f\,dA=-\int_M\lVert\nabla f\rVert^2dA\le0$ for every $f$. In this sense the operator $\Delta$ is *negative semi-definite*, just as a symmetric matrix $\mathbf{A}$ is when $\mathbf{x}^\top\mathbf{A}\mathbf{x}\le0$ for every $\mathbf{x}$; the integral $\int_Mf\,\Delta f\,dA$ plays the role of $\mathbf{x}^\top\mathbf{A}\mathbf{x}$. Math texts work with $\Delta$ itself, whereas graphics and geometry-processing papers often work with $L=-\Delta$, which is positive semi-definite. This article follows the math convention and keeps $\Delta$. The mesh matrix $\mathbf{W}$ of Section 6 (the stiffness matrix) discretizes $\int_M\langle\nabla h,\nabla f\rangle\,dA$ without the minus sign, so it is positive semi-definite and corresponds to $-\Delta$. The non-negative quantity $\int_M\lVert\nabla f\rVert^2dA$ returns in [Section 4.2](#42-properties-used-later) as the Dirichlet energy. When consulting the literature, the placement of the sign (e.g., in $e^{-tL}$) should be checked first.
 
 ## 4. Eigenfunctions: a Fourier basis on the surface
 
@@ -274,7 +274,7 @@ This is the analogue of $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ for a matrix, a
 
 **Example: the circle.** On a circle of circumference $2\pi$ with coordinate $x$, the Laplacian is $d^2/dx^2$, and $-\frac{d^2}{dx^2}\cos kx=k^2\cos kx$ (likewise for $\sin kx$). The eigenfunctions are $\cos kx$ and $\sin kx$ with eigenvalues $\lambda=k^2$, and expanding a function in them is the Fourier series. The eigenfunctions of $\Delta_M$ generalize this Fourier basis to an arbitrary surface.
 
-**Example: the sphere.** On the unit sphere the eigenvalues are $\ell(\ell+1)$ for $\ell=0,1,2,\dots$, each with multiplicity $2\ell+1$; the eigenfunctions are the spherical harmonics, for example the coordinate functions $x,y,z$ for $\ell=1$ ([Figure 4](#figure-4)). On a sphere mesh with about 10,000 vertices, the computed eigenvalues are $0$, three values $\approx2.000$, five values $\approx5.998$, and seven values $\approx11.989$, in agreement with $\ell(\ell+1)=2,6,12$. Multiplicity has a practical consequence: when an eigenvalue is repeated, any rotation within its eigenspace gives an equally valid set of eigenfunctions, so a numerical solver returns an arbitrary one. This is why HKTex has to align eigenbases that are computed separately (Section 7.4).
+**Example: the sphere.** On the unit sphere the eigenvalues are $\ell(\ell+1)$ for $\ell=0,1,2,\dots$, each with multiplicity $2\ell+1$; the eigenfunctions are the spherical harmonics, for example the coordinate functions $x,y,z$ for $\ell=1$. On a sphere mesh with about 10,000 vertices, the computed eigenvalues are $0$, three values $\approx2.000$, five values $\approx5.998$, and seven values $\approx11.989$, in agreement with $\ell(\ell+1)=2,6,12$; [Figure 4](#figure-4) shows one computed eigenfunction for each of $\ell=1,2,3$. Multiplicity has a practical consequence: when an eigenvalue is repeated, any rotation within its eigenspace gives an equally valid set of eigenfunctions, so a numerical solver returns an arbitrary one. This is why HKTex has to align eigenbases that are computed separately (Section 7.4).
 
 <figure class="post-illustration" id="figure-4">
   <img src="/static/img/blog/lbo-fig04.svg" alt="Three spheres colored red and blue by LBO eigenfunctions for l = 1, 2, 3, with more sign changes as l grows" loading="lazy">
@@ -283,13 +283,17 @@ This is the analogue of $\mathbf{A}\mathbf{v}=\lambda\mathbf{v}$ for a matrix, a
 
 ### 4.2 Properties used later
 
-**Orthogonality and expansion.** On a closed surface the weak form (18) is symmetric in $f$ and $h$: $\int_M h\,\Delta f\,dA=-\int_M\langle\nabla h,\nabla f\rangle\,dA=\int_M f\,\Delta h\,dA$. Hence, if $-\Delta\phi=\lambda\phi$ and $-\Delta\psi=\mu\psi$, then $\lambda\int\phi\psi\,dA=\int(-\Delta\phi)\psi\,dA=\int\phi(-\Delta\psi)\,dA=\mu\int\phi\psi\,dA$, so eigenfunctions with different eigenvalues are orthogonal, just as the eigenvectors of a symmetric matrix are. Choosing them orthonormal, $\int\phi_j\phi_k\,dA=\delta_{jk}$, any square-integrable function can be expanded as
+**Orthogonality and expansion.** On a closed surface the weak form (18) is symmetric in $f$ and $h$: $\int_M h\,\Delta f\,dA=-\int_M\langle\nabla h,\nabla f\rangle\,dA=\int_M f\,\Delta h\,dA$. Hence, if $-\Delta\phi=\lambda\phi$ and $-\Delta\psi=\mu\psi$, then $\lambda\int\phi\psi\,dA=\int(-\Delta\phi)\psi\,dA=\int\phi(-\Delta\psi)\,dA=\mu\int\phi\psi\,dA$, where the middle equality is this symmetry with $f=\phi$, $h=\psi$. If $\lambda\neq\mu$, this forces $\int_M\phi\psi\,dA=0$. Eigenfunctions with different eigenvalues are therefore orthogonal with respect to the inner product $\langle f,h\rangle:=\int_Mf\,h\,dA$ of functions, just as the eigenvectors of a symmetric matrix are.
+
+Choosing them orthonormal, $\int_M\phi_j\phi_k\,dA=\delta_{jk}$ (equal to $1$ if $j=k$ and $0$ otherwise), any function $f$ on $M$ with finite $\int_Mf^2\,dA$ (a *square-integrable* function; every continuous function on a closed surface is one) can be expanded as
 
 $$
 f=\sum_k c_k\,\phi_k,\qquad c_k=\langle f,\phi_k\rangle=\int_M f\,\phi_k\,dA.\tag{20}
 $$
 
-**Eigenvalue as frequency.** Taking $h=f$ in the weak form gives the Dirichlet energy $E(f)=\int_M\lVert\nabla f\rVert^2dA=-\int_M f\,\Delta f\,dA\ge0$, which measures how much $f$ varies. For a normalized eigenfunction, $E(\phi)=\lambda$. Small eigenvalues therefore belong to slowly varying (low-frequency) eigenfunctions and large eigenvalues to rapidly oscillating (high-frequency) ones, exactly as for $\sin kx$ with $\lambda=k^2$. On a mesh, $E(f)=\mathbf{f}^\top\mathbf{W}\mathbf{f}$ (Section 6.3).
+The sum converges to $f$ in the mean-square sense: the squared error $\int_M\big(f-\sum_{k\le K}c_k\phi_k\big)^2dA$ of the partial sums tends to zero as $K\to\infty$.
+
+**Eigenvalue as frequency.** The quantity behind the sign convention of [Section 3.5](#35-the-laplacebeltrami-operator) has a name, the *Dirichlet energy*: $E(f):=\int_M\lVert\nabla f\rVert^2dA=-\int_M f\,\Delta f\,dA\ge0$. It measures how much $f$ varies. The two notions describe the same expression from two sides: the Dirichlet energy is its value for a given $f$, and the negative semi-definiteness of $\Delta$ is the statement that this value is never negative. For a normalized eigenfunction, $E(\phi)=\lambda$, since $E(\phi)=-\int_M\phi\,\Delta\phi\,dA=\lambda\int_M\phi^2\,dA=\lambda$. Small eigenvalues therefore belong to slowly varying (low-frequency) eigenfunctions and large eigenvalues to rapidly oscillating (high-frequency) ones, exactly as on the circle ([Section 4.1](#41-eigenfunctions-and-spectrum)), where $\sin kx$ oscillates $k$ times around the circle and has eigenvalue $\lambda=k^2$. On a mesh, $E(f)=\mathbf{f}^\top\mathbf{W}\mathbf{f}$ (Section 6.3).
 
 > **Use as a low-pass filter**
 >
