@@ -8,7 +8,7 @@ summary: The Laplace–Beltrami operator measures how much a function on a surfa
 visibility: public
 ---
 
-This document introduces the Laplace–Beltrami operator (LBO) on curved surfaces, covering its geometric intuition, its definition, its discretization on triangle meshes, its anisotropic extension, and representative applications. The LBO is the core mechanism of [*Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat*](https://arxiv.org/abs/2609.07557) (HKTex) <a id="ref-foti2026-intro" href="#ref-foti2026">[Foti et al., 2026]</a>, the Best Paper at ECCV 2026, and this article provides the background needed to understand that work.
+This article introduces the Laplace–Beltrami operator (LBO) on curved surfaces, covering its geometric intuition, its definition, its discretization on triangle meshes, its anisotropic extension, and representative applications. The LBO is the core mechanism of [*Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat*](https://arxiv.org/abs/2609.07557) (HKTex) <a id="ref-foti2026-intro" href="#ref-foti2026">[Foti et al., 2026]</a>, the Best Paper at ECCV 2026, and this article provides the background needed to understand that work.
 
 > **Summary**
 >
