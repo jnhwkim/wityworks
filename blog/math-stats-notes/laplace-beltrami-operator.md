@@ -317,7 +317,7 @@ $$
 \sum_k c_k'(t)\,\phi_k(x)=\sum_k c_k(t)\,\Delta\phi_k(x)=-\sum_k\lambda_k\,c_k(t)\,\phi_k(x).\tag{22}
 $$
 
-Since the $\phi_k$ are linearly independent, the coefficients of each $\phi_k$ must agree: $c_k'(t)=-\lambda_kc_k(t)$. This is an ordinary differential equation in a single variable, with the solution $c_k(t)=c_k(0)\,e^{-\lambda_kt}$. The initial coefficients follow from orthonormality, $c_k(0)=\langle u_0,\phi_k\rangle$. Therefore
+Since the $\phi_k$ are linearly independent, the coefficients of each $\phi_k$ must agree: $c_k'(t)=-\lambda_kc_k(t)$. This is an ordinary differential equation in a single variable, with the solution $c_k(t)=c_k(0)\,e^{-\lambda_kt}$. Setting $t=0$ in (21) gives $u_0=\sum_kc_k(0)\,\phi_k$, which is the expansion (20) of the initial state $u_0$; hence $c_k(0)=\langle u_0,\phi_k\rangle$. Therefore
 
 $$
 u(\cdot,t)=\sum_ke^{-\lambda_kt}\,\langle u_0,\phi_k\rangle\,\phi_k\;=:\;e^{t\Delta}u_0.\tag{23}
