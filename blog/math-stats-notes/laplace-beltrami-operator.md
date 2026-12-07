@@ -374,6 +374,8 @@ The two coincide in the plane but not on a general surface. The heat kernel diff
 
 In practice, the approximation “heat kernel $\approx$ geodesic Gaussian” is accurate when $t$ is small compared with the squared radius of curvature and the squared size of the surface features.
 
+*Part 2.* How the operator is discretized on a triangle mesh, where the eigenproblem and the heat flow become matrix computations, followed by its anisotropic extension and representative applications, including HKTex.
+
 ## References
 
 * <a id="ref-foti2026"></a>Simone Foti, Caner Korkmaz, Stefanos Zafeiriou, and Tolga Birdal. Heat Kernel Textures: The Geodesic Gaussians That Do Not Splat. In *European Conference on Computer Vision (ECCV)*, 2026. arXiv:2609.07557. [<a href="#ref-foti2026-intro">Intro</a>]
