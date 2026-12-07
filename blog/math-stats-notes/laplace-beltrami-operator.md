@@ -334,7 +334,7 @@ The notation $e^{t\Delta}$ mimics the scalar equation $u'=au$, whose solution is
 
 ### 5.2 The heat kernel
 
-If the initial temperature is a point heat source (a Dirac delta) at $y$, then by (20) its coefficients are $c_k(0)=\langle\delta_y,\phi_k\rangle=\phi_k(y)$, and the solution (23) is the **heat kernel**:
+If the initial temperature is a point heat source (a Dirac delta) at $y$, then by (20) its coefficients are $c_k(0)=\langle\delta_y,\phi_k\rangle=\phi_k(y)$, and the solution (23), evaluated at $x$, is the **heat kernel**:
 
 $$
 h_t(x,y)=\sum_ke^{-\lambda_kt}\,\phi_k(x)\,\phi_k(y).\tag{24}
@@ -366,7 +366,7 @@ To read this formula, note that taking the logarithm of the planar Gaussian and 
 
 The two coincide in the plane but not on a general surface. The heat kernel differs from a “Gaussian in geodesic distance” in the following ways.
 
-- **Curvature.** The exact small-time expansion is $h_t(x,y)\approx(4\pi t)^{-1}e^{-d^2/4t}\,(u_0+t\,u_1+\cdots)$, and the correction terms depend on the curvature. For example, $h_t(x,x)\approx\frac{1}{4\pi t}\big(1+\tfrac{K(x)}{3}t\big)$, where $K$ is the Gaussian curvature: on a sphere ($K>0$) the heat stays slightly more concentrated than in the plane, and on a saddle ($K\lt 0$) it spreads slightly more.
+- **Curvature.** The Gaussian shape of [Section 5.3](#53-relation-to-the-gaussian) holds only to leading order in $t$; the corrections depend on the curvature of the surface. On a sphere (positive curvature) the heat stays slightly more concentrated than in the plane, and on a saddle (negative curvature) it spreads slightly more.
 - **Global effects.** On a closed surface the kernel tends to the constant $1/\mathrm{Area}$ as $t\to\infty$ ([Section 5.2](#52-the-heat-kernel)), whereas the planar Gaussian tends to zero, and if there are several shortest paths between two points (as on a torus), their contributions add.
 - **Distance.** A Gaussian in the ambient Euclidean distance, as used in 3D Gaussian Splatting <a id="ref-kerbl2023-54" href="#ref-kerbl2023">[Kerbl et al., 2023]</a>, assigns weight to points that are close in space but far along the surface (across a thin fold or between two sheets). The heat kernel sees only the surface.
 - **Positive definiteness.** The heat kernel $h_t(x,y)$ is a positive-definite kernel on every surface, whereas the Gaussian of the geodesic distance, $\exp(-d_M^2/2\sigma^2)$, is not positive definite for all bandwidths on a curved surface <a id="ref-feragen2015-54" href="#ref-feragen2015">[Feragen et al., 2015]</a>; hence they cannot be used interchangeably in kernel methods.
