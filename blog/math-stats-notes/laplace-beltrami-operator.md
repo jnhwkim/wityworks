@@ -323,9 +323,9 @@ $$
 u(\cdot,t)=\sum_kc_k(0)\,e^{-\lambda_kt}\,\phi_k\;=:\;e^{t\Delta}u_0.\tag{23}
 $$
 
-The notation $e^{t\Delta}$ denotes the operator exponential, defined by this formula; in the discrete case it is the ordinary matrix exponential (Section 6.4). In words: **every frequency component decays independently, at a rate equal to its eigenvalue**. High frequencies (large $\lambda_k$) vanish quickly while low frequencies persist, so the signal becomes smoother with time. The $k=0$ component (the constant, with $\lambda_0=0$) never changes, so the average value is conserved.
+The notation $e^{t\Delta}$ mimics the scalar equation $u'=au$, whose solution is $u(t)=e^{ta}u_0$: on each eigenfunction $\Delta$ acts as the number $-\lambda_k$, so $e^{t\Delta}$ multiplies $\phi_k$ by $e^{-\lambda_kt}$. In the discrete case it is the ordinary matrix exponential (Section 6.4). In words: **every frequency component decays independently, at a rate equal to its eigenvalue**. High frequencies (large $\lambda_k$) vanish quickly while low frequencies persist, so the signal becomes smoother with time. The $k=0$ component (the constant, with $\lambda_0=0$) never changes, so the average value is conserved.
 
-[Figure 5](#figure-5) illustrates this on the circle, where the eigenfunctions are $\sin kx$ with $\lambda=k^2$. A square wave has the expansion $u_0=\frac4\pi\sum_{k\text{ odd}}\frac{\sin kx}{k}$, so the heat-flow solution is $u(x,t)=\frac4\pi\sum_{k\text{ odd}}e^{-k^2t}\frac{\sin kx}{k}$. The sharp corners of the square wave are carried by the high frequencies, which are damped first.
+[Figure 5](#figure-5) illustrates this on the circle, where the eigenfunctions are $\sin kx$ with $\lambda=k^2$. A square wave is a sum of sine waves of many frequencies, and by (23) heat flow multiplies the component of frequency $k$ by $e^{-k^2t}$. The sharp corners of the square wave are carried by the high frequencies, which are damped first.
 
 <figure class="post-illustration" id="figure-5">
   <img src="/static/img/blog/lbo-fig05.svg" alt="Left: a square wave on a circle smoothing out under heat flow. Right: damping factor exp(-lambda t) against frequency for the same times" loading="lazy">
@@ -340,7 +340,7 @@ $$
 h_t(x,y)=\sum_ke^{-\lambda_kt}\,\phi_k(x)\,\phi_k(y).\tag{24}
 $$
 
-Because the heat equation is linear, every initial condition is a superposition of point sources, so $u(x,t)=\int_Mh_t(x,y)\,u_0(y)\,dA(y)$: running the heat flow is the same as blurring $u_0$ with the kernel $h_t$. Two limits clarify the role of $t$. As $t\to0$, all factors $e^{-\lambda_kt}$ tend to 1 and $h_t$ concentrates into the delta at $y$. As $t\to\infty$, only the $k=0$ term survives; since $\phi_0=1/\sqrt{\mathrm{Area}(M)}$ is constant, $h_t\to1/\mathrm{Area}(M)$: heat is conserved and eventually spreads uniformly over a closed surface. For intermediate $t$ the kernel is a bump around $y$ that widens with $t$ ([Figure 6](#figure-6)); on a curved or bumpy surface, heat diffuses along the surface rather than through the surrounding space.
+Because the heat equation is linear, every initial condition is a superposition of point sources, so $u(x,t)=\int_Mh_t(x,y)\,u_0(y)\,dA(y)$: running the heat flow is the same as blurring $u_0$ with the kernel $h_t$. The kernel is a bump around $y$ that widens with $t$ ([Figure 6](#figure-6)): it starts as the delta at $y$ and ends as the constant $1/\mathrm{Area}(M)$, when only the $k=0$ term survives. On a curved or bumpy surface, heat diffuses along the surface rather than through the surrounding space.
 
 <figure class="post-illustration" id="figure-6">
   <img src="/static/img/blog/lbo-fig06.svg" alt="Normalized heat kernel spreading over a bumpy surface at increasing times" loading="lazy">
