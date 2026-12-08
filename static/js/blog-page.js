@@ -232,6 +232,58 @@
     }
   }
 
+  // Blog SVG figures are swapped from <img> to inline <svg> so the page's
+  // theme tokens (style.css, .post-figure-svg) can recolor them for light
+  // and dark mode; an <img> can't see the site's data-theme toggle. The
+  // markdown keeps plain <img> tags, so RSS and failed fetches still work.
+  function inlineSvgFigures(root) {
+    var images = root.querySelectorAll(
+      '.post-illustration img[src^="/static/img/blog/"][src$=".svg"]',
+    );
+    var pending = Array.prototype.map.call(images, function (img) {
+      return fetch(img.getAttribute("src"))
+        .then(function (res) {
+          if (!res.ok) throw new Error("fetch failed");
+          return res.text();
+        })
+        .then(function (text) {
+          var doc = new DOMParser().parseFromString(text, "image/svg+xml");
+          var svg = doc.documentElement;
+          if (!svg || svg.nodeName !== "svg" || doc.querySelector("parsererror")) {
+            return;
+          }
+          svg
+            .querySelectorAll("script, foreignObject, metadata")
+            .forEach(function (el) {
+              el.remove();
+            });
+          svg.querySelectorAll("*").forEach(function (el) {
+            Array.prototype.slice.call(el.attributes).forEach(function (a) {
+              if (/^on/i.test(a.name)) el.removeAttribute(a.name);
+            });
+          });
+          svg.removeAttribute("width");
+          svg.removeAttribute("height");
+          svg.classList.add("post-figure-svg");
+          svg.setAttribute("role", "img");
+          svg.setAttribute("aria-label", img.getAttribute("alt") || "");
+          img.replaceWith(document.importNode(svg, true));
+        })
+        .catch(function () {});
+    });
+    return Promise.all(pending);
+  }
+
+  // The post body is rendered after load, so the browser's own jump to a
+  // URL fragment (#figure-4, a heading id) finds nothing; redo it here.
+  function scrollToHash() {
+    if (!location.hash) return;
+    var target = document.getElementById(
+      decodeURIComponent(location.hash.slice(1)),
+    );
+    if (target) target.scrollIntoView();
+  }
+
   function categoryList(activeSlug) {
     var ul = document.createElement("ul");
     ul.className = "cat-list";
@@ -365,6 +417,33 @@
     return { data: data, body: m[2] };
   }
 
+  // Markdown runs before KaTeX, so math must be set aside first: otherwise
+  // marked eats LaTeX escapes (\, \! \; \\ \{) and turns _..._ / *...* into
+  // emphasis. Each $$...$$ / $...$ span becomes an inert token that is put
+  // back (HTML-escaped, so KaTeX reads the original source) after parsing.
+  var MATH_TOKEN_RE = /KTXMATH(\d+)X/g;
+
+  function stashMath(markdown) {
+    var stash = [];
+    var text = markdown.replace(
+      /\\\$|\$\$[\s\S]+?\$\$|\$(?!\s)(?:\\.|[^$\\\n])+?\$/g,
+      function (m) {
+        if (m === "\\$") return m;
+        stash.push(m);
+        return "KTXMATH" + (stash.length - 1) + "X";
+      },
+    );
+    return { text: text, stash: stash };
+  }
+
+  function restoreMath(html, stash, escape) {
+    return html.replace(MATH_TOKEN_RE, function (m, i) {
+      var source = stash[Number(i)];
+      if (source === undefined) return m;
+      return escape ? escapeHtml(source) : source;
+    });
+  }
+
   function slugify(text) {
     return text
       .toLowerCase()
@@ -465,6 +544,8 @@
         meta.appendChild(rssLink);
         var body = document.createElement("div");
 
+        var math = stashMath(parsed.body);
+
         if (window.marked) {
           var isAfterHr = false;
 
@@ -472,7 +553,10 @@
             renderer: {
               heading(text, level) {
                 isAfterHr = false;
-                var plainText = text.replace(/<[^>]*>/g, "");
+                var plainText = restoreMath(text, math.stash, false).replace(
+                  /<[^>]*>/g,
+                  "",
+                );
                 var id = slugify(plainText);
                 return (
                   "<h" +
@@ -502,10 +586,12 @@
         }
 
         body.innerHTML = window.marked
-          ? marked.parse(parsed.body)
+          ? restoreMath(marked.parse(math.text), math.stash, true)
           : escapeHtml(parsed.body);
 
         resolvePostImagePaths(body);
+        // Inline SVGs change figure heights, so re-anchor once they land.
+        inlineSvgFigures(body).then(scrollToHash);
 
         var coverSource = parsed.data.cover || entry.cover;
         if (coverSource) {
@@ -541,8 +627,13 @@
               number.className = "toc-number";
               number.textContent = match[1];
               link.textContent = "";
+              // One wrapper keeps the label a single grid cell even after
+              // KaTeX splits inline math into separate nodes.
+              var label = document.createElement("span");
+              label.className = "toc-label";
+              label.textContent = match[2];
               link.appendChild(number);
-              link.appendChild(document.createTextNode(match[2]));
+              link.appendChild(label);
             });
           }
         }
@@ -579,6 +670,9 @@
         content.appendChild(actions);
 
         renderMath(body);
+        // After KaTeX: typeset math sits inside .katex, which the pass skips.
+        if (window.italicizeLatinAbbr) window.italicizeLatinAbbr(content);
+        scrollToHash();
       })
       .catch(function () {
         renderPrivateNotice("This post couldn't be loaded.");

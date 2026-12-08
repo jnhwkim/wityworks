@@ -19,6 +19,16 @@ const BLOG_POSTS = [
   {
     category: 'math-stats-notes',
     categoryLabel: 'Math & Stats Notes',
+    slug: 'laplace-beltrami-operator',
+    title: 'Heat on a Surface, the Laplace–Beltrami Operator (Part 1)',
+    summary: 'The Laplace–Beltrami operator measures how much a function on a surface deviates from the average of its neighbors. Part 1 builds it from the surface metric, shows that its eigenfunctions form a Fourier basis on the surface, and derives the heat kernel that Heat Kernel Textures (HKTex) uses as a geodesic Gaussian.',
+    date: '2026-11-27',
+    readTime: '25 min read',
+    visibility: 'public',
+  },
+  {
+    category: 'math-stats-notes',
+    categoryLabel: 'Math & Stats Notes',
     slug: 'spherical-harmonics',
     title: 'Waves on a Sphere, Spherical Harmonics',
     summary: 'Spherical harmonics are the natural language for directional variation on a sphere. Rooted in Laplace\'s study of gravitational potentials and central to atomic orbitals, they are like sine and cosine Fourier modes on a line or circle, representing view-dependent color in 3D Gaussian Splatting.',

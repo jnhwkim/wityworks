@@ -200,6 +200,18 @@ Notes on this pattern:
   to a Greek entablature line — a corner mark was tried in this spot and
   removed as too much decoration; don't re-add it.
 
+## Latin abbreviations (i.e., e.g., cf., ref.) are italic site-wide
+
+Automatic, not hand-marked: `static/js/latin-abbr.js` wraps them in
+`<em class="latin-abbr">` on every page (loaded by `index.html` and
+`blog/index.html`, the template for generated article pages), and
+`blog/generate_rss.py` (`LATIN_ABBR_RE`) does the same for the feed. Write
+the plain form in HTML/Markdown — don't add `<em>`/`*...*` per occurrence.
+Code, existing emphasis, SVG and KaTeX output are skipped; inside math use
+`\textit{i.e.}` by hand. A new abbreviation goes in both lists. The blog post
+renderer calls the pass *after* KaTeX on purpose — running it before would
+wrap text inside not-yet-typeset `$...$` and break the math.
+
 ## Layout/format gotchas (things that broke before, don't reintroduce)
 
 - `pub-links` + `pub-topics` must be siblings inside one `.pub-footer` div

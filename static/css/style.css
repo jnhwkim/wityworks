@@ -633,6 +633,7 @@
   .post-body a:hover { text-decoration: underline; }
   .post-body a[id^="ref-"] { scroll-margin-top: 60px; }
   .post-body h2, .post-body h3 { scroll-margin-top: 54px; }
+  .post-body .post-illustration[id] { scroll-margin-top: 54px; }
   .post-body hr { border: none; border-top: 1px solid var(--line-soft); }
   .post-body ul, ol, li { list-style-type: none; padding-left: 0px; }
   .post-body ul ul, ol ol { margin-bottom: 0px; padding-left: 20px; }
@@ -640,6 +641,8 @@
     padding-left: 1.25em;
     text-indent: -1.25em;
   }
+  /* i.e., e.g., cf., ref. — wrapped site-wide by static/js/latin-abbr.js */
+  em.latin-abbr { font-style: italic; }
   .post-body em.footnote { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--ink-faint); font-style: italic; }
   .post-body .katex { font-size: 1.08em; }
   .post-body .katex-display { overflow-x: auto; overflow-y: hidden; }
@@ -670,12 +673,9 @@
   .post-body .post-illustration figcaption {
     margin-top: 0.6rem;
     font-size: 0.85rem;
-    color: #55503f;
+    color: var(--ink-soft); /* same as the Summary box (blockquote) */
     font-style: italic;
     line-height: 1.4;
-  }
-  [data-theme="dark"] .post-body .post-illustration figcaption {
-    color: var(--ink-soft);
   }
 
   [data-theme="dark"] .post-body .post-illustration img {
@@ -697,6 +697,36 @@
       mix-blend-mode: normal;
       opacity: 0.94;
     }
+  }
+
+  /* Inline SVG figures (blog-page.js inlineSvgFigures): transparent, and
+     the figure palette is the site palette, so each hex is repointed at its
+     theme token. Author CSS beats SVG presentation attributes, so the files
+     stay plain hex and still render as-is in RSS or as a standalone <img>. */
+  .post-body .post-illustration .post-figure-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+  .post-figure-svg [fill="#14130f"] { fill: var(--ink); }
+  .post-figure-svg [fill="#55503f"] { fill: var(--ink-soft); }
+  .post-figure-svg [fill="#8d876e"] { fill: var(--ink-faint); }
+  .post-figure-svg [fill="#d8d0b3"] { fill: var(--line-soft); }
+  .post-figure-svg [fill="#f5f1e5"] { fill: var(--ground-raised); }
+  .post-figure-svg [fill="#d81e05"] { fill: var(--red); }
+  .post-figure-svg [fill="#0060a9"] { fill: var(--blue); }
+  .post-figure-svg [stroke="#14130f"] { stroke: var(--ink); }
+  .post-figure-svg [stroke="#55503f"] { stroke: var(--ink-soft); }
+  .post-figure-svg [stroke="#8d876e"] { stroke: var(--ink-faint); }
+  .post-figure-svg [stroke="#d8d0b3"] { stroke: var(--line-soft); }
+  .post-figure-svg [stroke="#d81e05"] { stroke: var(--red); }
+  .post-figure-svg [stroke="#0060a9"] { stroke: var(--blue); }
+  /* Data colormaps (shaded meshes) keep their colors; just take the glare
+     off their near-white regions on a dark ground. */
+  [data-theme="dark"] .post-figure-svg .fig-data { opacity: 0.85; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .post-figure-svg .fig-data { opacity: 0.85; }
   }
 
   /* End-of-article mark: a geometric dagger built from straight rects (not

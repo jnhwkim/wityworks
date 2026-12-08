@@ -102,15 +102,15 @@ For negative order $-l \le m < 0$, $P_l^m(x)$ is defined via $P_l^{-m}(x) = (-1)
 
 * **Orthonormal basis**: Spherical Harmonics form a complete orthonormal basis over the unit sphere $S^2$, where superscript $*$ denotes the complex conjugate required for complex-valued functions:
 
-$$\int_{0}^{2\pi} \int_{0}^{\pi} Y\_l^m(\theta, \phi) \left( Y\_{l'}^{m'}(\theta, \phi) \right)^* \sin\theta ~ d\theta ~ d\phi = \delta\_{ll'} \delta\_{mm'} \tag{7}$$
+$$\int_{0}^{2\pi} \int_{0}^{\pi} Y_l^m(\theta, \phi) \left( Y_{l'}^{m'}(\theta, \phi) \right)^* \sin\theta ~ d\theta ~ d\phi = \delta_{ll'} \delta_{mm'} \tag{7}$$
 
-* **Rotation equivariance**: Under a 3D rotation $\mathbf{R}$, the original SH coefficients $\mathbf{c}\_{l, m}$ transform linearly within degree $l$ into new coefficients $\mathbf{c}'\_{l, m'}$ using Wigner D-matrices $\mathbf{D}\_{m', m}^{(l)}(\mathbf{R})$:
+* **Rotation equivariance**: Under a 3D rotation $\mathbf{R}$, the original SH coefficients $\mathbf{c}_{l, m}$ transform linearly within degree $l$ into new coefficients $\mathbf{c}'_{l, m'}$ using Wigner D-matrices $\mathbf{D}_{m', m}^{(l)}(\mathbf{R})$:
 
-$$\mathbf{c}'\_{l, m'} = \sum\_{m=-l}^{l} \mathbf{D}^{(l)}\_{m', m}(\mathbf{R}) ~ \mathbf{c}\_{l, m} \tag{8}$$
+$$\mathbf{c}'_{l, m'} = \sum_{m=-l}^{l} \mathbf{D}^{(l)}_{m', m}(\mathbf{R}) ~ \mathbf{c}_{l, m} \tag{8}$$
 
-* **Laplacian eigenvalue & frequency**: Spherical Harmonics are eigenfunctions of the Laplace–Beltrami operator $\Delta\_{S^2}$ on the unit sphere:
+* **Laplacian eigenvalue & frequency**: Spherical Harmonics are eigenfunctions of the Laplace–Beltrami operator $\Delta_{S^2}$ on the unit sphere:
 
-$$\Delta\_{S^2} Y\_l^m = -l(l+1) Y\_l^m \tag{9}$$
+$$\Delta_{S^2} Y_l^m = -l(l+1) Y_l^m \tag{9}$$
 
 Degree $l$ relates directly to spatial angular frequency, with an approximate wavelength $\approx \frac{180^\circ}{l}$.
 
@@ -145,9 +145,9 @@ Here, $\boldsymbol{\omega} \in S^2$ is the random unit direction drawn from the 
 
 **Why does Equation (12) hold? (Proof sketch.)** First rotate the coordinates so that the mean direction $\mathbf{\mu}_r$ becomes the north pole. Write a direction on the sphere using its polar angle $\theta \in [0, \pi]$ and azimuthal angle $\phi \in [0, 2\pi)$. In these coordinates, the vMF density in Equation (11) depends on $\theta$ but not on $\phi$. A spherical harmonic of degree $l$ and order $m$ has azimuthal dependence proportional to $e^{i m \phi}$. Consequently, its integral over $\phi$ is zero whenever $m \ne 0$, because $\int_0^{2\pi} e^{i m \phi}\,d\phi = 0$. This is consistent with the fact that $Y_l^m$ evaluated at the north pole is zero for $m \ne 0$.
 
-For an arbitrary mean direction $\mathbf{\mu}\_r$, rotate the north-pole result back to $\mathbf{\mu}\_r$. Since the density depends only on the angle between $\boldsymbol{\omega}$ and $\mathbf{\mu}\_r$, this averaging operation commutes with every 3D rotation. It therefore preserves each SH degree and applies the same scalar factor $A_l(\kappa)$ to every order $m$ within that degree. More generally, for a directional function $g$ that can be expanded in spherical harmonics as $g(\boldsymbol{\omega}) = \sum\_{l=0}^{\infty}\sum\_{m=-l}^{l} c\_{l,m}Y\_l^m(\boldsymbol{\omega})$, where $c\_{l,m}$ are its SH coefficients, vMF averaging gives
+For an arbitrary mean direction $\mathbf{\mu}_r$, rotate the north-pole result back to $\mathbf{\mu}_r$. Since the density depends only on the angle between $\boldsymbol{\omega}$ and $\mathbf{\mu}_r$, this averaging operation commutes with every 3D rotation. It therefore preserves each SH degree and applies the same scalar factor $A_l(\kappa)$ to every order $m$ within that degree. More generally, for a directional function $g$ that can be expanded in spherical harmonics as $g(\boldsymbol{\omega}) = \sum_{l=0}^{\infty}\sum_{m=-l}^{l} c_{l,m}Y_l^m(\boldsymbol{\omega})$, where $c_{l,m}$ are its SH coefficients, vMF averaging gives
 
-$$\mathbb{E}\_{\boldsymbol{\omega} \sim \textnormal{vMF}(\mathbf{\mu}\_r, \kappa)}[g(\boldsymbol{\omega})] = \sum\_{l=0}^{\infty}\sum_{m=-l}^{l} A\_l(\kappa)c\_{l,m}Y\_l^m(\mathbf{\mu}_r). \tag{14}$$
+$$\mathbb{E}_{\boldsymbol{\omega} \sim \textnormal{vMF}(\mathbf{\mu}_r, \kappa)}[g(\boldsymbol{\omega})] = \sum_{l=0}^{\infty}\sum_{m=-l}^{l} A_l(\kappa)c_{l,m}Y_l^m(\mathbf{\mu}_r). \tag{14}$$
 
 Thus, no coefficient is transferred to a different degree or order: each coefficient is only attenuated according to its degree. This derivation is an application of the Funk–Hecke theorem; Ref-NeRF gives the full derivation, including the Legendre-polynomial integral for $A_l(\kappa)$, in <a href="https://dorverbin.github.io/refnerf/refnerf.pdf" target="_blank" rel="noopener noreferrer">Appendix A, “Integrated Directional Encoding Proofs”</a>.
 
@@ -171,13 +171,13 @@ In a hydrogen atom, a negatively charged electron is attracted to a positively c
 ### 5.2 Schrödinger equation, orbital structure, and spherical harmonics
 The Schrödinger equation is the basic equation of quantum mechanics: it determines a quantum wavefunction from the energy landscape of a physical system. For hydrogen, this energy landscape is written as $V(r)$, where $r$ is the distance from the nucleus; as Section 5.1 explained, it has no preferred direction. This symmetry lets the three-dimensional spatial-curvature operator, called the Laplacian and written as $\nabla^2$, split into a distance-dependent part and a direction-dependent part:
 
-$$\nabla^2 = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}\right) + \frac{1}{r^2}\Delta\_{S^2}. \tag{15}$$
+$$\nabla^2 = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}\right) + \frac{1}{r^2}\Delta_{S^2}. \tag{15}$$
 
-The first term describes how the wavefunction changes with distance. The second contains the spherical Laplacian $\Delta\_{S^2}$ from Equation (9), which describes how it changes with direction on a sphere. A spherical harmonic $Y_l^m$ is an eigenfunction of this angular operator: applying the operator changes only its scale, not its angular pattern. This lets the three-dimensional Schrödinger equation separate into one radial equation for each angular mode. A wavefunction with a definite energy can consequently be written as
+The first term describes how the wavefunction changes with distance. The second contains the spherical Laplacian $\Delta_{S^2}$ from Equation (9), which describes how it changes with direction on a sphere. A spherical harmonic $Y_l^m$ is an eigenfunction of this angular operator: applying the operator changes only its scale, not its angular pattern. This lets the three-dimensional Schrödinger equation separate into one radial equation for each angular mode. A wavefunction with a definite energy can consequently be written as
 
-$$\psi(r, \theta, \phi) = R\_{n,l}(r)Y\_l^m(\theta, \phi). \tag{16}$$
+$$\psi(r, \theta, \phi) = R_{n,l}(r)Y_l^m(\theta, \phi). \tag{16}$$
 
-Here, $\psi$ is the spatial wavefunction; $R\_{n,l}$ is its radial part; and $Y\_l^m$ is its angular part. The principal quantum number $n$ is a positive integer that labels the radial energy level, while the nonnegative integer $l$ and integer $m$ label the spherical harmonic, with $0 \le l \le n-1$ and $-l \le m \le l$.
+Here, $\psi$ is the spatial wavefunction; $R_{n,l}$ is its radial part; and $Y_l^m$ is its angular part. The principal quantum number $n$ is a positive integer that labels the radial energy level, while the nonnegative integer $l$ and integer $m$ label the spherical harmonic, with $0 \le l \le n-1$ and $-l \le m \le l$.
 
 This factorization gives spherical harmonics their physical meaning. The degree $l$ controls the angular complexity and the orbital angular momentum: $l=0,1,2,3$ correspond to the familiar $s,p,d,f$ orbital families. The order $m$ distinguishes the $2l+1$ orientation states within one family. In a perfectly spherically symmetric atom, these states have the same energy; a magnetic field can distinguish them, which is why $m$ is called the magnetic quantum number.
 
