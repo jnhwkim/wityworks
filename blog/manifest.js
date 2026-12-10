@@ -17,6 +17,16 @@ const BLOG_CATEGORIES = [
 
 const BLOG_POSTS = [
   {
+    category: 'paper-reviews',
+    categoryLabel: 'Paper Reviews',
+    slug: 'causal-forcing-plus-plus',
+    title: 'Forcing, Distillation, and DMD, Reading Causal Forcing++',
+    summary: 'Teacher Forcing, Diffusion Forcing and Self Forcing decide what past frames a video model sees during training; DMD decides what loss lets it generate in a few steps. Causal Forcing++ fixes the step between them, the few-step initialization, by replacing causal ODE distillation with causal consistency distillation. A close reading of the paper, with figures.',
+    date: '2026-12-10',
+    readTime: '22 min read',
+    visibility: 'public',
+  },
+  {
     category: 'math-stats-notes',
     categoryLabel: 'Math & Stats Notes',
     slug: 'laplace-beltrami-operator',

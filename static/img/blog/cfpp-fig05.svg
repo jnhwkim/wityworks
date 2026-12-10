@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+<line x1="70.0" y1="170.0" x2="650.0" y2="170.0" stroke="#d8d0b3" stroke-width="1"/>
+<text x="70.0" y="186.0" fill="#8d876e" font-size="11" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">t = 1 (noise)</text>
+<text x="650.0" y="186.0" fill="#8d876e" font-size="11" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">t = 0 (clean)</text>
+<line x1="70.0" y1="350.0" x2="650.0" y2="350.0" stroke="#d8d0b3" stroke-width="1"/>
+<text x="70.0" y="366.0" fill="#8d876e" font-size="11" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">t = 1 (noise)</text>
+<text x="650.0" y="366.0" fill="#8d876e" font-size="11" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">t = 0 (clean)</text>
+<text x="20.0" y="24.0" fill="#14130f" font-size="14" text-anchor="start" font-weight="bold" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Causal ODE distillation (Causal Forcing)</text>
+<text x="20.0" y="42.0" fill="#55503f" font-size="12" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">teacher integrates 48 steps per sample, offline; trajectories are stored</text>
+<path d="M70.0,156.0 L82.1,153.8 L94.2,151.6 L106.2,149.4 L118.3,147.2 L130.4,145.1 L142.5,143.0 L154.6,141.0 L166.7,139.0 L178.8,137.1 L190.8,135.3 L202.9,133.6 L215.0,132.0 L227.1,130.4 L239.2,129.0 L251.2,127.7 L263.3,126.6 L275.4,125.5 L287.5,124.6 L299.6,123.8 L311.7,123.2 L323.8,122.7 L335.8,122.3 L347.9,122.1 L360.0,122.0 L372.1,122.1 L384.2,122.3 L396.2,122.7 L408.3,123.2 L420.4,123.8 L432.5,124.6 L444.6,125.5 L456.7,126.6 L468.8,127.7 L480.8,129.0 L492.9,130.4 L505.0,132.0 L517.1,133.6 L529.2,135.3 L541.2,137.1 L553.3,139.0 L565.4,141.0 L577.5,143.0 L589.6,145.1 L601.7,147.2 L613.8,149.4 L625.8,151.6 L637.9,153.8 L650.0,156.0" fill="none" stroke="#8d876e" stroke-width="1.1"/>
+<circle cx="70.0" cy="156.0" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="118.3" cy="147.2" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="166.7" cy="139.0" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="215.0" cy="132.0" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="263.3" cy="126.6" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="311.7" cy="123.2" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="360.0" cy="122.0" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="408.3" cy="123.2" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="456.7" cy="126.6" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="505.0" cy="132.0" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="553.3" cy="139.0" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="601.7" cy="147.2" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="650.0" cy="156.0" r="2.2" fill="#8d876e" stroke="none" stroke-width="1.2"/>
+<circle cx="232.4" cy="129.8" r="5" fill="#f5f1e5" stroke="#14130f" stroke-width="1.3"/>
+<text x="226.4" y="151.8" fill="#14130f" font-size="13" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif"><tspan font-style="italic">x</tspan><tspan font-size="0.72em" dy="-0.45em">i</tspan><tspan font-size="0.72em" dy="0.85em" dx="-0.45em">t</tspan><tspan dy="-0.4em"> </tspan></text>
+<circle cx="650.0" cy="156.0" r="5" fill="#14130f" stroke="#14130f" stroke-width="1.2"/>
+<text x="660.0" y="160.0" fill="#14130f" font-size="13" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif"><tspan font-style="italic">x</tspan><tspan font-size="0.72em" dy="-0.45em">i</tspan><tspan font-size="0.72em" dy="0.85em" dx="-0.45em">0</tspan><tspan dy="-0.4em"> </tspan></text>
+<path d="M238.4,123.80254974562317 Q441.2,67.80254974562317 643.0,151.0" fill="none" stroke="#d81e05" stroke-width="1.6"/>
+<path d="M643.0,151.0 L636.0,151.0 L638.4,145.8 Z" fill="#d81e05" stroke="#d81e05" stroke-width="0.8"/>
+<text x="441.2" y="89.8" fill="#d81e05" font-size="12" text-anchor="middle" font-style="italic" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">regress straight to t = 0</text>
+<text x="20.0" y="214.0" fill="#14130f" font-size="14" text-anchor="start" font-weight="bold" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Causal consistency distillation (Causal Forcing++)</text>
+<text x="20.0" y="232.0" fill="#55503f" font-size="12" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">noise a real frame, take one teacher ODE step online, match the two predictions</text>
+<circle cx="650.0" cy="312.0" r="5" fill="#14130f" stroke="#14130f" stroke-width="1.2"/>
+<text x="660.0" y="316.0" fill="#14130f" font-size="13" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif"><tspan font-style="italic">x</tspan><tspan font-size="0.72em" dy="-0.45em">i</tspan><tspan font-size="0.72em" dy="0.85em" dx="-0.45em">gt</tspan><tspan dy="-0.4em"> </tspan></text>
+<path d="M645,316 Q470.2,346 295.4,317" fill="none" stroke="#8d876e" stroke-width="1.1" stroke-dasharray="4 4"/>
+<path d="M295.4,317.0 L301.4,316.3 L299.9,321.0 Z" fill="#8d876e" stroke="#8d876e" stroke-width="0.8"/>
+<text x="560.2" y="342.0" fill="#8d876e" font-size="11" text-anchor="middle" font-style="italic" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">forward noising</text>
+<circle cx="290.4" cy="312.0" r="5" fill="#f5f1e5" stroke="#14130f" stroke-width="1.3"/>
+<text x="290.4" y="334.0" fill="#14130f" font-size="13" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif"><tspan font-style="italic">x</tspan><tspan font-size="0.72em" dy="-0.45em">i</tspan><tspan font-size="0.72em" dy="0.85em" dx="-0.45em">t</tspan><tspan dy="-0.4em"> </tspan></text>
+<line x1="296.4" y1="304.0" x2="325.0" y2="304.0" stroke="#0060a9" stroke-width="1.6"/>
+<path d="M325.0,304.0 L318.6,306.9 L318.6,301.1 Z" fill="#0060a9" stroke="#0060a9" stroke-width="0.8"/>
+<circle cx="331.0" cy="312.0" r="5" fill="#f5f1e5" stroke="#0060a9" stroke-width="1.3"/>
+<text x="333.0" y="336.0" fill="#14130f" font-size="13" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif"><tspan font-style="italic">x</tspan><tspan font-size="0.72em" dy="-0.45em">i</tspan><tspan font-size="0.72em" dy="0.85em" dx="-0.45em">t−Δt</tspan><tspan dy="-0.4em"> </tspan></text>
+<text x="334.0" y="337.0" fill="#14130f" font-size="13" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">ˆ</text>
+<text x="310.7" y="296.0" fill="#0060a9" font-size="11" text-anchor="middle" font-style="italic" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">one teacher step</text>
+<path d="M290.4,306 Q330.4,232 618.8,260" fill="none" stroke="#55503f" stroke-width="1.2"/>
+<path d="M331.0,306 Q391.0,272 618.8,264" fill="none" stroke="#55503f" stroke-width="1.2" stroke-dasharray="5 3"/>
+<path d="M618.8,260.0 L612.1,262.0 L612.8,256.4 Z" fill="#55503f" stroke="#55503f" stroke-width="0.8"/>
+<circle cx="626.8" cy="262.0" r="5" fill="none" stroke="#55503f" stroke-width="1.3"/>
+<text x="612.8" y="246.0" fill="#55503f" font-size="12" text-anchor="end" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif"><tspan font-style="italic">G</tspan><tspan font-size="0.72em" dy="0.35em">θ</tspan><tspan dy="-0.35em"> </tspan>  ≈  <tspan font-style="italic">G</tspan><tspan font-size="0.72em" dy="0.35em">θ⁻</tspan><tspan dy="-0.35em"> </tspan></text>
+</svg>

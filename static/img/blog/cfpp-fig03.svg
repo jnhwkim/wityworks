@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380">
+<text x="246.0" y="24.0" fill="#14130f" font-size="13" text-anchor="middle" font-weight="bold" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Stage 1</text>
+<text x="246.0" y="40.0" fill="#55503f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">AR teacher</text>
+<text x="431.0" y="24.0" fill="#14130f" font-size="13" text-anchor="middle" font-weight="bold" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Stage 2</text>
+<text x="431.0" y="40.0" fill="#55503f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">few-step initialization</text>
+<text x="616.0" y="24.0" fill="#14130f" font-size="13" text-anchor="middle" font-weight="bold" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Stage 3</text>
+<text x="616.0" y="40.0" fill="#55503f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">distribution matching</text>
+<text x="20.0" y="90.0" fill="#14130f" font-size="14" text-anchor="start" font-weight="bold" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Self Forcing</text>
+<rect x="160.0" y="64.0" width="172.0" height="58.0" rx="3" fill="none" stroke="#8d876e" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="246.0" y="97.0" fill="#8d876e" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">no AR teacher</text>
+<line x1="334.0" y1="93.0" x2="342.0" y2="93.0" stroke="#8d876e" stroke-width="1.1"/>
+<path d="M342.0,93.0 L335.6,95.9 L335.6,90.1 Z" fill="#8d876e" stroke="#8d876e" stroke-width="0.8"/>
+<rect x="345.0" y="64.0" width="172.0" height="58.0" rx="3" fill="#d81e05" fill-opacity="0.08" stroke="#d81e05" stroke-width="1.6"/>
+<text x="431.0" y="89.0" fill="#d81e05" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">ODE distillation from</text>
+<text x="431.0" y="105.0" fill="#d81e05" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">the bidirectional model</text>
+<line x1="519.0" y1="93.0" x2="527.0" y2="93.0" stroke="#8d876e" stroke-width="1.1"/>
+<path d="M527.0,93.0 L520.6,95.9 L520.6,90.1 Z" fill="#8d876e" stroke="#8d876e" stroke-width="0.8"/>
+<rect x="530.0" y="64.0" width="172.0" height="58.0" rx="3" fill="none" stroke="#14130f" stroke-width="1.1"/>
+<text x="616.0" y="89.0" fill="#14130f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">asymmetric DMD,</text>
+<text x="616.0" y="105.0" fill="#14130f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">student self-rollout</text>
+<text x="431.0" y="139.0" fill="#55503f" font-size="11" text-anchor="middle" font-style="italic" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">5,000 GPU·h  ·  1,500 GiB stored</text>
+<text x="20.0" y="194.0" fill="#14130f" font-size="14" text-anchor="start" font-weight="bold" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Causal Forcing</text>
+<rect x="160.0" y="168.0" width="172.0" height="58.0" rx="3" fill="#0060a9" fill-opacity="0.1" stroke="#0060a9" stroke-width="1.6"/>
+<text x="246.0" y="193.0" fill="#0060a9" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">AR diffusion trained</text>
+<text x="246.0" y="209.0" fill="#0060a9" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">with teacher forcing</text>
+<line x1="334.0" y1="197.0" x2="342.0" y2="197.0" stroke="#8d876e" stroke-width="1.1"/>
+<path d="M342.0,197.0 L335.6,199.9 L335.6,194.1 Z" fill="#8d876e" stroke="#8d876e" stroke-width="0.8"/>
+<rect x="345.0" y="168.0" width="172.0" height="58.0" rx="3" fill="#0060a9" fill-opacity="0.1" stroke="#0060a9" stroke-width="1.6"/>
+<text x="431.0" y="193.0" fill="#0060a9" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">causal ODE distillation</text>
+<text x="431.0" y="209.0" fill="#0060a9" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">(48-step trajectories)</text>
+<line x1="519.0" y1="197.0" x2="527.0" y2="197.0" stroke="#8d876e" stroke-width="1.1"/>
+<path d="M527.0,197.0 L520.6,199.9 L520.6,194.1 Z" fill="#8d876e" stroke="#8d876e" stroke-width="0.8"/>
+<rect x="530.0" y="168.0" width="172.0" height="58.0" rx="3" fill="none" stroke="#14130f" stroke-width="1.1"/>
+<text x="616.0" y="193.0" fill="#14130f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">asymmetric DMD,</text>
+<text x="616.0" y="209.0" fill="#14130f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">student self-rollout</text>
+<text x="431.0" y="243.0" fill="#55503f" font-size="11" text-anchor="middle" font-style="italic" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">11,600 GPU·h  ·  1,900 GiB stored</text>
+<text x="20.0" y="298.0" fill="#14130f" font-size="14" text-anchor="start" font-weight="bold" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Causal Forcing++</text>
+<rect x="160.0" y="272.0" width="172.0" height="58.0" rx="3" fill="none" stroke="#14130f" stroke-width="1.1"/>
+<text x="246.0" y="297.0" fill="#14130f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">AR diffusion trained</text>
+<text x="246.0" y="313.0" fill="#14130f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">with teacher forcing</text>
+<line x1="334.0" y1="301.0" x2="342.0" y2="301.0" stroke="#8d876e" stroke-width="1.1"/>
+<path d="M342.0,301.0 L335.6,303.9 L335.6,298.1 Z" fill="#8d876e" stroke="#8d876e" stroke-width="0.8"/>
+<rect x="345.0" y="272.0" width="172.0" height="58.0" rx="3" fill="#0060a9" fill-opacity="0.1" stroke="#0060a9" stroke-width="1.6"/>
+<text x="431.0" y="297.0" fill="#0060a9" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">causal consistency</text>
+<text x="431.0" y="313.0" fill="#0060a9" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">distillation (1 online step)</text>
+<line x1="519.0" y1="301.0" x2="527.0" y2="301.0" stroke="#8d876e" stroke-width="1.1"/>
+<path d="M527.0,301.0 L520.6,303.9 L520.6,298.1 Z" fill="#8d876e" stroke="#8d876e" stroke-width="0.8"/>
+<rect x="530.0" y="272.0" width="172.0" height="58.0" rx="3" fill="none" stroke="#14130f" stroke-width="1.1"/>
+<text x="616.0" y="297.0" fill="#14130f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">asymmetric DMD,</text>
+<text x="616.0" y="313.0" fill="#14130f" font-size="12" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">frame-wise, 1–2 steps</text>
+<text x="431.0" y="347.0" fill="#55503f" font-size="11" text-anchor="middle" font-style="italic" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">2,900 GPU·h  ·  nothing stored</text>
+<text x="20.0" y="372.0" fill="#8d876e" font-size="11" text-anchor="start" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif">Stage 2 cost at the 80K-video scale, as measured in the Causal Forcing++ ablation (A800 GPU hours).</text>
+</svg>
